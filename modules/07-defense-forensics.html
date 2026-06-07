@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Module 07: Network Defense, Forensics & Reporting — Wireshark, Autopsy, Volatility, professional pentest reports">
+<meta name="color-scheme" content="dark light">
+<title>M07: Defense & Forensics — CyberSkills Kali Linux</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="M07: Defense, Forensics & Reporting — Wireshark, Autopsy, Pentest Reports">
+<meta property="og:description" content="Module 07: Wireshark packet analysis, Bettercap MITM, Autopsy forensics, Volatility memory analysis, and professional pentest report writing.">
+<meta property="og:site_name" content="CyberSkills Kali Linux">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://advent06564.github.io/cyber-chop/modules/07-defense-forensics.html">
+<meta property="og:image" content="https://advent06564.github.io/cyber-chop/images/og-banner.svg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/svg+xml">
+<meta name="twitter:image" content="https://advent06564.github.io/cyber-chop/images/og-banner.svg">
+<meta property="og:image:alt" content="CyberSkills Kali Linux — cybersecurity course banner with shield and lock icon on dark background">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="M07: Defense & Forensics — Wireshark & Autopsy">
+<meta name="twitter:description" content="Analyze packets, perform forensics, write professional pentest reports. Defense and incident response skills.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://advent06564.github.io/cyber-chop/modules/07-defense-forensics.html">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔐</text></svg>">
+</head>
+<body>
+<nav class="sidebar" aria-label="Course navigation">
+    <div class="sidebar-header"><a href="../index.html" class="logo"><span class="icon">🔐</span><span>CyberSkills</span></a><div class="subtitle">Kali Linux Edition</div></div>
+    <div class="sidebar-nav">
+        <div class="nav-section">Course Home</div><a href="../index.html">🏠 Course Overview</a>
+        <div class="nav-section">Core Modules</div>
+        <a href="01-foundations.html">01 Foundations</a><a href="02-reconnaissance.html">02 Reconnaissance</a><a href="03-vulnerability-analysis.html">03 Vuln Analysis</a><a href="04-web-app-security.html">04 Web App Security</a><a href="05-exploitation.html">05 Exploitation</a><a href="06-passwords-wireless.html">06 Password & Wireless</a>
+        <a href="07-defense-forensics.html" class="active">07 Defense & Forensics</a>
+        <div class="nav-section">Career</div><a href="08-soft-skills.html">08 Soft Skills</a><a href="09-budget-paths.html">09 Learning Paths</a>
+        <div class="nav-section">Resources</div><a href="ai-prompt-library.html">🤖 AI Library</a><a href="ctf-challenges.html">🏴 CTF Arena</a><a href="progress.html">📊 Progress Dashboard</a>
+    </div>
+    <div class="sidebar-footer"><button id="theme-toggle" class="theme-toggle">🌙 Dark Mode</button></div>
+</nav>
+<div class="sidebar-overlay"></div><div class="main-content" role="main"><div class="top-bar"><button id="menu-toggle" class="menu-toggle">☰</button><strong>M07: Defense & Forensics</strong></div>
+<div class="content-container">
+<div class="breadcrumbs"><a href="../index.html">Home</a> / <strong>Module 07</strong></div>
+<div class="module-header"><h1>Module 07: Network Defense, Forensics & Reporting</h1><div class="module-meta"><span class="meta-tag meta-time">⏱️ 3-4 Weeks</span><span class="meta-tag meta-level">🎯 Intermediate</span><span class="meta-tag meta-category">📦 Defense + Forensics</span></div></div>
+
+<h2>🧠 Part 1: Theory</h2>
+<h3>The Defense Mindset — Red vs Blue</h3>
+<table>
+<thead><tr><th>OFFENSE (Red Team)</th><th>DEFENSE (Blue Team)</th></tr></thead>
+<tbody>
+<tr><td>"How would I break in?"</td><td>"How do I detect & stop attacks?"</td></tr>
+<tr><td>Exploitation techniques</td><td>Detection & monitoring</td></tr>
+<tr><td>Penetration testing</td><td>SOC operations</td></tr>
+<tr><td>Red team operations</td><td>Incident response</td></tr>
+</tbody>
+</table>
+
+<h3>Wireshark: Essential Filters</h3>
+<div class="pre-header">text</div>
+<pre><code># IP filters
+ip.addr == 192.168.1.1              # All traffic to/from IP
+ip.src == 10.0.0.5                  # Traffic FROM IP
+
+# Port filters
+tcp.port == 80                      # HTTP
+tcp.port == 443                     # HTTPS
+udp.port == 53                      # DNS
+
+# Protocol filters
+http  dns  arp  icmp
+
+# Attack detection
+tcp.flags.syn == 1 && tcp.flags.ack == 0    # SYN scan
+arp.duplicate-address-frame                 # ARP spoofing
+http.request.uri contains "UNION SELECT"    # SQLi attempts</code></pre>
+
+<h3>MITM Attack Concept</h3>
+<table>
+<thead><tr><th>Tool</th><th>Protocol Focus</th><th>Beginner-Friendly</th></tr></thead>
+<tbody>
+<tr><td><strong>Bettercap</strong></td><td>HTTP, HTTPS, DNS, ARP</td><td>⭐⭐⭐ Very</td></tr>
+<tr><td><strong>Ettercap</strong></td><td>ARP, DNS, HTTP</td><td>⭐⭐ Moderate</td></tr>
+<tr><td><strong>mitmproxy</strong></td><td>HTTP/HTTPS only</td><td>⭐⭐⭐ Very</td></tr>
+<tr><td><strong>Responder</strong></td><td>LLMNR, NBT-NS, MDNS</td><td>⭐⭐⭐ Very</td></tr>
+</tbody>
+</table>
+
+<h3>Digital Forensics Types</h3>
+<table>
+<thead><tr><th>Type</th><th>Key Activities</th></tr></thead>
+<tbody>
+<tr><td><strong>Disk Forensics</strong></td><td>Deleted file recovery, file carving, timeline analysis</td></tr>
+<tr><td><strong>Memory Forensics</strong></td><td>Process analysis, network reconstruction, credential extraction</td></tr>
+<tr><td><strong>Network Forensics</strong></td><td>PCAP analysis, flow data, protocol dissection</td></tr>
+<tr><td><strong>Malware Analysis</strong></td><td>Static analysis, dynamic sandbox, reverse engineering</td></tr>
+</tbody>
+</table>
+
+<h3>Professional Pentest Report (SANS Methodology)</h3>
+<div class="pre-header">text</div>
+<pre><code>1. EXECUTIVE SUMMARY (1-2 pages for non-technical management)
+   Business impact, overall risk rating, top 3 critical actions
+
+2. METHODOLOGY (1 page)
+   Testing approach, tools, scope, limitations, timeline
+
+3. FINDINGS (bulk of report)
+   Per finding: CVSS, Description, Impact, Steps to Reproduce,
+   Evidence (screenshots), Remediation
+
+4. APPENDICES
+   Full scan output, tool configurations, glossary</code></pre>
+
+<hr>
+<h2>🔨 Part 2: Practice</h2>
+<h3>Lab 7.1: Wireshark Packet Analysis</h3>
+<div class="pre-header">bash</div>
+<pre><code>sudo wireshark
+# Filter: http.request → Statistics → HTTP → Requests
+# Filter: http.request.method=="POST" && http contains "password"
+# Right-click → Follow → HTTP Stream
+# Filter: tcp.flags.syn==1 && tcp.flags.ack==0 → Detect port scans</code></pre>
+
+<h3>Lab 7.2: Bettercap MITM (Lab Only!)</h3>
+<div class="pre-header">bash</div>
+<pre><code>sudo bettercap
+net.probe on; net.show
+set arp.spoof.targets 192.168.56.101
+arp.spoof on; net.sniff on; http.proxy on</code></pre>
+
+<h3>Lab 7.3: Autopsy Forensics</h3>
+<div class="pre-header">bash</div>
+<pre><code># Create test disk image
+dd if=/dev/zero of=test_disk.img bs=1M count=10
+sudo mkfs.ext4 test_disk.img
+# Mount, create a file, delete it, unmount
+sudo autopsy  # Access at http://localhost:9999/autopsy
+# Create case → Add Image → Analyze → File Analysis → Deleted Files</code></pre>
+
+<h3>Lab 7.4: Dradis Reporting</h3>
+<div class="pre-header">bash</div>
+<pre><code>sudo apt install dradis -y && dradis
+# Access: https://localhost:3004
+# Create project → Upload scanner output → Write findings → Export report</code></pre>
+
+<hr>
+<h2>🤖 Part 3: AI Prompts & Tools</h2>
+<details><summary>Prompt: Wireshark Analysis Assistant</summary><div class="details-content"><p><em>Analyze this Wireshark capture: traffic type, suspicious patterns, clear-text credentials, top talkers, first 3 investigation steps. [PASTE SUMMARY]</em></p></div></details>
+<details><summary>Prompt: Professional Report Writer</summary><div class="details-content"><p><em>Transform these findings into professional report language: finding description, technical details, CVSS score → executive summary, technical description, business impact, remediation. [PASTE FINDINGS]</em></p></div></details>
+<details><summary>Prompt: Forensic Analysis Guide</summary><div class="details-content"><p><em>Analyze this potentially compromised system: ps aux, netstat -anp, crontab, .bash_history. IOCs, suspicious items, additional evidence needed, theory. [PASTE OUTPUTS]</em></p></div></details>
+<details><summary>Prompt: MITRE ATT&CK Mapper</summary><div class="details-content"><p><em>Map these pentest findings to MITRE ATT&CK: tactic, technique ID, detection, mitigation. [LIST FINDINGS]</em></p></div></details>
+
+<table>
+<thead><tr><th>Tool</th><th>Budget</th></tr></thead>
+<tbody>
+<tr><td><strong>Wireshark + AI analysis</strong></td><td><span class="badge-free">Free</span></td></tr>
+<tr><td><strong>Autopsy / Sleuth Kit</strong></td><td><span class="badge-free">Free</span></td></tr>
+<tr><td><strong>Volatility</strong> (memory forensics)</td><td><span class="badge-free">Free</span></td></tr>
+<tr><td><strong>Dradis Community</strong></td><td><span class="badge-free">Free</span></td></tr>
+<tr><td><strong>PlexTrac</strong> (AI-enhanced reports)</td><td><span class="badge-free">Free tier</span></td></tr>
+</tbody>
+</table>
+
+<h2>📋 Module 07 Checklist</h2>
+<ul class="checklist">
+<li>Can capture and analyze traffic with Wireshark</li>
+<li>Understand common Wireshark filters for attack detection</li>
+<li>Can perform ARP spoofing with Bettercap (in lab)</li>
+<li>Understand the digital forensics process</li>
+<li>Have recovered deleted files with Autopsy</li>
+<li>Can write a professional penetration test finding</li>
+<li>Understand the structure of a pentest report</li>
+<li>Used AI to transform raw findings into report language</li>
+</ul>
+
+<div class="nav-buttons">
+<a href="06-passwords-wireless.html" class="nav-btn prev">Module 06: Password & Wireless</a>
+<a href="08-soft-skills.html" class="nav-btn next">Module 08: Soft Skills</a>
+</div>
+</div></div>
+<button class="back-to-top">↑</button>
+<script src="../js/app.js"></script>
+<script src="../js/progress.js"></script>
+</body>
+</html>

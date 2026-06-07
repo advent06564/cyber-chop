@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0d1117"/>
+      <stop offset="100%" style="stop-color:#161b22"/>
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#f85149"/>
+      <stop offset="100%" style="stop-color:#e67e22"/>
+    </linearGradient>
+    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#58a6ff"/>
+      <stop offset="100%" style="stop-color:#3fb950"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+      <feMerge>
+        <feMergeNode in="coloredBlur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="630" fill="url(#bg)"/>
+
+  <!-- Grid pattern (subtle) -->
+  <g opacity="0.04">
+    <line x1="0" y1="210" x2="1200" y2="210" stroke="#58a6ff" stroke-width="1"/>
+    <line x1="0" y1="420" x2="1200" y2="420" stroke="#58a6ff" stroke-width="1"/>
+    <line x1="400" y1="0" x2="400" y2="630" stroke="#58a6ff" stroke-width="1"/>
+    <line x1="800" y1="0" x2="800" y2="630" stroke="#58a6ff" stroke-width="1"/>
+  </g>
+
+  <!-- Shield icon -->
+  <g transform="translate(180, 315)" filter="url(#glow)">
+    <!-- Shield body -->
+    <path d="M0,-180 L120,-180 L120,-80 Q60,20 0,-80 Z" 
+          fill="none" stroke="url(#shieldGrad)" stroke-width="6" opacity="0.8"/>
+    <path d="M0,-170 L112,-170 L112,-80 Q56,12 0,-80 Z" 
+          fill="url(#shieldGrad)" opacity="0.12"/>
+    <!-- Lock icon inside shield -->
+    <g transform="translate(60, -110)">
+      <!-- Lock body -->
+      <rect x="-24" y="-8" width="48" height="40" rx="6" 
+            fill="none" stroke="#3fb950" stroke-width="3"/>
+      <!-- Lock shackle -->
+      <path d="M-14,-8 L-14,-22 A14,14 0 0,1 14,-22 L14,-8" 
+            fill="none" stroke="#58a6ff" stroke-width="3"/>
+      <!-- Keyhole -->
+      <circle cx="0" cy="12" r="6" fill="#f85149" opacity="0.8"/>
+      <rect x="-2" y="12" width="4" height="8" rx="1" fill="#f85149" opacity="0.8"/>
+    </g>
+  </g>
+
+  <!-- Title text -->
+  <text x="400" y="260" font-family="'Segoe UI', -apple-system, sans-serif" 
+        font-size="52" font-weight="900" fill="url(#titleGrad)" letter-spacing="1">
+    Cybersecurity Skills
+  </text>
+  <text x="400" y="330" font-family="'Segoe UI', -apple-system, sans-serif" 
+        font-size="52" font-weight="900" fill="url(#titleGrad)" letter-spacing="1">
+    Challenger
+  </text>
+
+  <!-- Subtitle -->
+  <text x="400" y="390" font-family="'Segoe UI', -apple-system, sans-serif" 
+        font-size="24" font-weight="700" fill="#e6edf3" letter-spacing="2">
+    KALI LINUX EDITION
+  </text>
+
+  <!-- Tagline -->
+  <text x="400" y="435" font-family="'Segoe UI', -apple-system, sans-serif" 
+        font-size="18" font-weight="400" fill="#8b949e">
+    Your accelerated path from zero to cybersecurity practitioner —
+  </text>
+  <text x="400" y="465" font-family="'Segoe UI', -apple-system, sans-serif" 
+        font-size="18" font-weight="400" fill="#8b949e">
+    9 Modules · 21 CTF Challenges · Powered by AI
+  </text>
+
+  <!-- Divider -->
+  <line x1="400" y1="500" x2="950" y2="500" stroke="#30363d" stroke-width="2"/>
+
+  <!-- Bottom stats -->
+  <g font-family="'Segoe UI', -apple-system, sans-serif" font-size="16" fill="#6e7681">
+    <text x="400" y="540">🧠 Theory → 🔨 Practice → 🤖 AI Acceleration</text>
+    <text x="400" y="575">🆓 100% Free · Self-Paced · Beginner-Friendly</text>
+  </g>
+
+  <!-- Corner accent -->
+  <circle cx="60" cy="60" r="40" fill="none" stroke="#30363d" stroke-width="1" opacity="0.3"/>
+  <circle cx="1140" cy="60" r="40" fill="none" stroke="#30363d" stroke-width="1" opacity="0.3"/>
+  <circle cx="1140" cy="570" r="40" fill="none" stroke="#30363d" stroke-width="1" opacity="0.3"/>
+  <circle cx="60" cy="570" r="40" fill="none" stroke="#30363d" stroke-width="1" opacity="0.3"/>
+</svg>

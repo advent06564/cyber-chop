@@ -1,0 +1,17 @@
+# =============================================================================
+# robots.txt — CyberSkills Kali Linux Edition
+# Controls search engine crawling for the GitHub Pages hosted course.
+# =============================================================================
+
+User-agent: *
+Allow: /
+
+# Sitemap location (create sitemap.xml for full SEO coverage)
+Sitemap: https://advent06564.github.io/cyber-chop/sitemap.xml
+
+# Disallow 404 page from indexing
+User-agent: *
+Disallow: /404.html
+
+# Crawl delay — be polite to our own server (GitHub Pages is shared infra)
+Crawl-delay: 10

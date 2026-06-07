@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Module 02: Information Gathering & Reconnaissance — OSINT, Nmap mastery, passive/active recon, service enumeration">
+<meta name="color-scheme" content="dark light">
+<title>M02: Reconnaissance — CyberSkills Kali Linux</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="M02: Reconnaissance — OSINT, Nmap Mastery, Service Enumeration">
+<meta property="og:description" content="Module 02: Passive & active recon, OSINT, Nmap mastery (6 levels), service enumeration, and AI-powered recon automation.">
+<meta property="og:site_name" content="CyberSkills Kali Linux">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://advent06564.github.io/cyber-chop/modules/02-reconnaissance.html">
+<meta property="og:image" content="https://advent06564.github.io/cyber-chop/images/og-banner.svg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/svg+xml">
+<meta name="twitter:image" content="https://advent06564.github.io/cyber-chop/images/og-banner.svg">
+<meta property="og:image:alt" content="CyberSkills Kali Linux — cybersecurity course banner with shield and lock icon on dark background">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="M02: Reconnaissance — OSINT & Nmap Mastery">
+<meta name="twitter:description" content="Passive recon, OSINT, Nmap scanning, service enumeration. Learn to map the attack surface before striking.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://advent06564.github.io/cyber-chop/modules/02-reconnaissance.html">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔐</text></svg>">
+</head>
+<body>
+
+<nav class="sidebar" aria-label="Course navigation">
+    <div class="sidebar-header">
+        <a href="../index.html" class="logo"><span class="icon">🔐</span><span>CyberSkills</span></a>
+        <div class="subtitle">Kali Linux Edition</div>
+    </div>
+    <div class="sidebar-nav">
+        <div class="nav-section">Course Home</div>
+        <a href="../index.html">🏠 Course Overview</a>
+        <div class="nav-section">Core Modules</div>
+        <a href="01-foundations.html">01 Foundations & Setup</a>
+        <a href="02-reconnaissance.html" class="active">02 Reconnaissance</a>
+        <a href="03-vulnerability-analysis.html">03 Vulnerability Analysis</a>
+        <a href="04-web-app-security.html">04 Web App Security</a>
+        <a href="05-exploitation.html">05 Exploitation</a>
+        <a href="06-passwords-wireless.html">06 Password & Wireless</a>
+        <a href="07-defense-forensics.html">07 Defense & Forensics</a>
+        <div class="nav-section">Career</div>
+        <a href="08-soft-skills.html">08 Soft Skills & Career</a>
+        <a href="09-budget-paths.html">09 Learning Paths by Budget</a>
+        <div class="nav-section">Resources</div>
+        <a href="ai-prompt-library.html">🤖 AI Prompt Library</a>
+        <a href="ctf-challenges.html">🏴 CTF Challenge Arena</a>
+        <a href="progress.html">📊 Progress Dashboard</a>
+    </div>
+    <div class="sidebar-footer">
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">🌙 Dark Mode</button>
+    </div>
+</nav>
+
+<div class="sidebar-overlay"></div>
+
+<div class="main-content" role="main">
+    <div class="top-bar">
+        <button id="menu-toggle" class="menu-toggle" aria-label="Open menu">☰</button>
+        <strong>M02: Reconnaissance</strong>
+    </div>
+
+    <div class="content-container">
+        <div class="breadcrumbs"><a href="../index.html">Home</a> / <strong>Module 02</strong></div>
+
+        <div class="module-header">
+            <h1>Module 02: Information Gathering & Reconnaissance</h1>
+            <div class="module-meta">
+                <span class="meta-tag meta-time">⏱️ 2-3 Weeks</span>
+                <span class="meta-tag meta-level">🎯 Beginner-Intermediate</span>
+                <span class="meta-tag meta-category">📦 Information Gathering</span>
+            </div>
+        </div>
+
+        <h2>🧠 Part 1: Theory</h2>
+        
+        <h3>The Art of Reconnaissance</h3>
+        <p>Reconnaissance is the FIRST phase of any assessment. Before you break in, you watch the building.</p>
+
+        <h4>The Two Types of Recon</h4>
+        <table>
+            <thead><tr><th>Type</th><th>Description</th><th>Risk</th><th>Tools</th></tr></thead>
+            <tbody>
+                <tr><td><strong>Passive</strong></td><td>Gathering info WITHOUT touching the target</td><td>Zero</td><td>Google Dorking, WHOIS, Shodan, theHarvester</td></tr>
+                <tr><td><strong>Active</strong></td><td>Directly probing the target's systems</td><td>Medium-High</td><td>Nmap, dnsrecon, Nikto</td></tr>
+            </tbody>
+        </table>
+
+        <h3>Passive Reconnaissance (OSINT)</h3>
+        <h4>Key OSINT Data Points & Their Value</h4>
+        <table>
+            <thead><tr><th>Data Point</th><th>Tool(s)</th><th>What It Tells You</th></tr></thead>
+            <tbody>
+                <tr><td><strong>WHOIS Records</strong></td><td><code>whois</code></td><td>Domain owner, registrar, creation date</td></tr>
+                <tr><td><strong>DNS Records</strong></td><td><code>dig</code>, <code>dnsrecon</code></td><td>A, MX, NS, TXT records; subdomains</td></tr>
+                <tr><td><strong>SSL Certificates</strong></td><td>crt.sh, <code>sslscan</code></td><td>Subdomains via certificate transparency</td></tr>
+                <tr><td><strong>Employee Info</strong></td><td><code>theHarvester</code>, LinkedIn</td><td>Email addresses, names for password guessing</td></tr>
+                <tr><td><strong>Tech Stack</strong></td><td><code>whatweb</code>, Wappalyzer</td><td>CMS, frameworks, server versions</td></tr>
+                <tr><td><strong>Exposed Services</strong></td><td>Shodan, Censys</td><td>Open ports, running services, IoT devices</td></tr>
+                <tr><td><strong>Historical Data</strong></td><td>Wayback Machine</td><td>Old site versions, deleted pages</td></tr>
+            </tbody>
+        </table>
+
+        <h3>Active Reconnaissance — The Nmap Mastery Path</h3>
+        <div class="pre-header">bash</div>
+        <pre><code>Level 1: Host Discovery
+  nmap -sn 192.168.1.0/24          → Ping sweep: who's alive?
+
+Level 2: Port Scanning
+  nmap -p- target.com              → All 65535 ports
+  nmap -p 22,80,443 target.com     → Specific ports
+  nmap -F target.com               → Top 100 ports (fast)
+
+Level 3: Service Detection
+  nmap -sV target.com              → What's running on each port?
+  nmap -sV --version-intensity 9   → Aggressive version detection
+
+Level 4: OS Fingerprinting
+  nmap -O target.com               → Guess the operating system
+
+Level 5: NSE Scripts (The Real Power)
+  nmap --script vuln target.com    → Vulnerability scanning
+  nmap --script http-* target.com  → All HTTP-related scripts
+
+Level 6: Stealth Scanning
+  nmap -sS target.com              → SYN stealth (default, fast)
+  nmap -sN target.com              → NULL scan (bypass some firewalls)
+  nmap -f target.com               → Fragment packets (evade IDS)</code></pre>
+
+        <h4>Nmap Timing Templates</h4>
+        <div class="pre-header">text</div>
+        <pre><code>-T0 (Paranoid)  → Extremely slow, IDS evasion
+-T1 (Sneaky)    → Slow, IDS evasion
+-T2 (Polite)    → Slower, less bandwidth
+-T3 (Normal)    → Default, balanced
+-T4 (Aggressive)→ Fast, assumes good network
+-T5 (Insane)    → Very fast, assumes excellent network</code></pre>
+
+        <h3>Service Enumeration Deep Dive</h3>
+        <div class="pre-header">bash</div>
+        <pre><code># HTTP/HTTPS (80/443)
+whatweb target.com                          # Identify tech stack
+curl -I http://target.com                   # HTTP headers
+gobuster dir -u http://target.com -w wordlist.txt
+
+# SMB (445)
+enum4linux -a target.com                    # Full SMB enumeration
+smbclient -L //target.com                   # List shares
+nmap --script smb-* target.com              # All SMB NSE scripts
+
+# SSH (22)
+ssh-audit target.com                        # SSH configuration audit
+
+# FTP (21)
+nmap --script ftp-* target.com              # FTP anonymous check
+
+# DNS (53)
+dnsrecon -d target.com                      # DNS enumeration
+dig axfr @ns1.target.com target.com         # Zone transfer attempt</code></pre>
+
+        <hr>
+
+        <h2>🔨 Part 2: Practice</h2>
+        <h3>Lab 2.1: OSINT Challenge</h3>
+        <div class="pre-header">bash</div>
+        <pre><code># Pick a bug bounty program (passive recon ONLY!)
+whois example.com
+dig example.com ANY
+curl -s "https://crt.sh/?q=%25.example.com&output=json" | jq .
+whatweb example.com
+theHarvester -d example.com -b google,linkedin</code></pre>
+
+        <h3>Lab 2.2: Nmap Your Metasploitable</h3>
+        <div class="pre-header">bash</div>
+        <pre><code>TARGET="192.168.56.101"
+nmap -sn 192.168.56.0/24
+nmap -sS -p- $TARGET -oN portscan.txt
+nmap -sV -p $(grep "open" portscan.txt | cut -d'/' -f1 | tr '\n' ',') $TARGET
+nmap -sS -sV -O -A --script vuln $TARGET -oN fullscan.txt</code></pre>
+
+        <h3>Lab 2.3: Write an Automated Recon Script</h3>
+        <div class="pre-header">python</div>
+        <pre><code>#!/usr/bin/env python3
+import subprocess, sys
+
+def run_command(cmd):
+    result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
+    return result.stdout
+
+def recon(target):
+    print(f"\nRECON REPORT FOR: {target}")
+    print(f"\n--- WHOIS ---\n{run_command(f'whois {target}')[:500]}")
+    print(f"\n--- DNS ---\n{run_command(f'dig {target} ANY +short')}")
+    print(f"\n--- Nmap ---\n{run_command(f'nmap -F -sV {target}')}")
+    print(f"\n--- HTTP ---\n{run_command(f'curl -sI http://{target}')}")
+
+if __name__ == "__main__":
+    recon(sys.argv[1] if len(sys.argv)>1 else input("Target: "))</code></pre>
+
+        <hr>
+
+        <h2>🤖 Part 3: AI Tools, Prompts & Shortcuts</h2>
+        <details><summary>Prompt: Nmap Output Interpreter</summary><div class="details-content"><p><em>You are a senior penetration tester. Analyze this Nmap output and explain: what each open service is, which are most likely vulnerable, and my next recon steps. [PASTE NMAP OUTPUT]</em></p></div></details>
+        <details><summary>Prompt: OSINT Methodology Builder</summary><div class="details-content"><p><em>I need to perform OSINT on [TARGET COMPANY]. Create a step-by-step OSINT checklist including domain/subdomain discovery, employee email harvesting, technology stack identification, cloud storage discovery, social media analysis, and code repository leaks. For each step, give the exact tool and command.</em></p></div></details>
+        <details><summary>Prompt: Service Enumeration Guide</summary><div class="details-content"><p><em>I found port [PORT] open running [SERVICE, e.g., "ProFTPD 1.3.5"]. List all ways to enumerate this service, known vulnerabilities, exploitation techniques, and Metasploit modules.</em></p></div></details>
+        <details><summary>Prompt: Recon Script Generator</summary><div class="details-content"><p><em>Write a Python script that automates recon: Nmap top 1000 ports, service detection, HTTP directory brute-force, DNS enumeration, and saves output to ./recon/&lt;target&gt;/.</em></p></div></details>
+
+        <h3>AI-Assisted Recon Tools</h3>
+        <table>
+            <thead><tr><th>Tool</th><th>Description</th><th>Budget</th></tr></thead>
+            <tbody>
+                <tr><td><strong>Shodan</strong> (Free tier)</td><td>"Google for servers" — find exposed devices</td><td><span class="badge-free">Free</span></td></tr>
+                <tr><td><strong>Censys</strong> (Free tier)</td><td>Better certificate search than Shodan</td><td><span class="badge-free">Free</span></td></tr>
+                <tr><td><strong>theHarvester + AI</strong></td><td>Combine with AI to analyze harvested data</td><td><span class="badge-free">Free</span></td></tr>
+                <tr><td><strong>SpiderFoot</strong></td><td>Automated OSINT tool, AI to prioritize findings</td><td><span class="badge-free">Free</span></td></tr>
+            </tbody>
+        </table>
+
+        <div class="callout callout-warn">
+            <strong>⚠️ OPSEC Reminder:</strong> Passive recon = no direct contact = SAFE. Active recon = direct probing = ONLY on your lab or authorized targets. Bug bounty = READ THE RULES before scanning.
+        </div>
+
+        <h2>📋 Module 02 Checklist</h2>
+        <ul class="checklist">
+            <li>Can perform passive OSINT on a domain</li>
+            <li>Understand the difference between passive and active recon</li>
+            <li>Can do a full Nmap scan with service detection and NSE scripts</li>
+            <li>Can enumerate at least 3 different services (HTTP, SMB, FTP, etc.)</li>
+            <li>Have written a Python recon automation script</li>
+            <li>Used AI to analyze Nmap output at least 3 times</li>
+            <li>Performed OSINT on a real (bug bounty) target (passive only!)</li>
+            <li>Understand OPSEC: what leaves traces and what doesn't</li>
+        </ul>
+
+        <div class="nav-buttons">
+            <a href="01-foundations.html" class="nav-btn prev">Module 01: Foundations</a>
+            <a href="03-vulnerability-analysis.html" class="nav-btn next">Module 03: Vulnerability Analysis</a>
+        </div>
+    </div>
+</div>
+
+<button class="back-to-top" aria-label="Back to top">↑</button>
+<script src="../js/app.js"></script>
+<script src="../js/progress.js"></script>
+</body>
+</html>

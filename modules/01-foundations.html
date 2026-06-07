@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Module 01: Foundations & Pre-Requisites — Linux, networking, scripting, and Kali Linux lab setup for cybersecurity beginners">
+<meta name="color-scheme" content="dark light">
+<title>M01: Foundations & Pre-Requisites — CyberSkills Kali Linux</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="M01: Foundations & Pre-Requisites — Kali Linux, Networking, Scripting">
+<meta property="og:description" content="Module 01: Linux basics, networking fundamentals, Python/Bash scripting, and Kali Linux + Metasploitable lab setup for cybersecurity beginners.">
+<meta property="og:site_name" content="CyberSkills Kali Linux">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://advent06564.github.io/cyber-chop/modules/01-foundations.html">
+<meta property="og:image" content="https://advent06564.github.io/cyber-chop/images/og-banner.svg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/svg+xml">
+<meta name="twitter:image" content="https://advent06564.github.io/cyber-chop/images/og-banner.svg">
+<meta property="og:image:alt" content="CyberSkills Kali Linux — cybersecurity course banner with shield and lock icon on dark background">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="M01: Foundations — Kali Linux, Networking & Scripting">
+<meta name="twitter:description" content="Start your cybersecurity journey: Linux, TCP/IP, Python, Bash, and setting up your Kali hacking lab.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://advent06564.github.io/cyber-chop/modules/01-foundations.html">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔐</text></svg>">
+</head>
+<body>
+
+<nav class="sidebar" aria-label="Course navigation">
+    <div class="sidebar-header">
+        <a href="../index.html" class="logo"><span class="icon">🔐</span><span>CyberSkills</span></a>
+        <div class="subtitle">Kali Linux Edition</div>
+    </div>
+    <div class="sidebar-nav">
+        <div class="nav-section">Course Home</div>
+        <a href="../index.html">🏠 Course Overview</a>
+        <div class="nav-section">Core Modules</div>
+        <a href="01-foundations.html" class="active">01 Foundations & Setup</a>
+        <a href="02-reconnaissance.html">02 Reconnaissance</a>
+        <a href="03-vulnerability-analysis.html">03 Vulnerability Analysis</a>
+        <a href="04-web-app-security.html">04 Web App Security</a>
+        <a href="05-exploitation.html">05 Exploitation</a>
+        <a href="06-passwords-wireless.html">06 Password & Wireless</a>
+        <a href="07-defense-forensics.html">07 Defense & Forensics</a>
+        <div class="nav-section">Career</div>
+        <a href="08-soft-skills.html">08 Soft Skills & Career</a>
+        <a href="09-budget-paths.html">09 Learning Paths by Budget</a>
+        <div class="nav-section">Resources</div>
+        <a href="ai-prompt-library.html">🤖 AI Prompt Library</a>
+        <a href="ctf-challenges.html">🏴 CTF Challenge Arena</a>
+        <a href="progress.html">📊 Progress Dashboard</a>
+    </div>
+    <div class="sidebar-footer">
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">🌙 Dark Mode</button>
+    </div>
+</nav>
+
+<div class="sidebar-overlay"></div>
+
+<div class="main-content" role="main">
+    <div class="top-bar">
+        <button id="menu-toggle" class="menu-toggle" aria-label="Open menu">☰</button>
+        <strong>M01: Foundations & Setup</strong>
+    </div>
+
+    <div class="content-container">
+        <div class="breadcrumbs">
+            <a href="../index.html">Home</a> / <strong>Module 01</strong>
+        </div>
+
+        <div class="module-header">
+            <h1>Module 01: Foundations & Pre-Requisites</h1>
+            <div class="module-meta">
+                <span class="meta-tag meta-time">⏱️ 2-4 Weeks</span>
+                <span class="meta-tag meta-level">🎯 Absolute Beginner</span>
+                <span class="meta-tag meta-category">📦 Core</span>
+            </div>
+        </div>
+
+        <!-- THEORY -->
+        <h2>🧠 Part 1: Theory</h2>
+        
+        <h3>What Is Cybersecurity?</h3>
+        <p>Cybersecurity protects systems, networks, and data from digital attacks. Think of it as a castle:</p>
+        <ul>
+            <li><strong>Walls</strong> = Firewalls & Network Security</li>
+            <li><strong>Guards</strong> = Intrusion Detection Systems</li>
+            <li><strong>Locks</strong> = Authentication & Encryption</li>
+            <li><strong>Patrols</strong> = Monitoring & Incident Response</li>
+        </ul>
+
+        <h4>The 3 Pillars (CIA Triad)</h4>
+        <table>
+            <thead><tr><th>Pillar</th><th>Meaning</th><th>Example</th></tr></thead>
+            <tbody>
+                <tr><td><strong>Confidentiality</strong></td><td>Only authorized people can see data</td><td>Encryption, passwords</td></tr>
+                <tr><td><strong>Integrity</strong></td><td>Data hasn't been tampered with</td><td>Checksums, digital signatures</td></tr>
+                <tr><td><strong>Availability</strong></td><td>Systems are up when needed</td><td>Backups, DDoS protection</td></tr>
+            </tbody>
+        </table>
+
+        <h3>Linux Essentials (Your New Home)</h3>
+        <p>Kali Linux is built on Debian Linux. You MUST be comfortable with the terminal.</p>
+
+        <h4>Pre-Requisite Skills</h4>
+        <table>
+            <thead><tr><th>Skill</th><th>Why You Need It</th><th>Time to Learn</th></tr></thead>
+            <tbody>
+                <tr><td>Basic Linux commands</td><td>Everything in Kali runs via CLI</td><td>3-5 days</td></tr>
+                <tr><td>File permissions (<code>chmod</code>, <code>chown</code>)</td><td>Understanding system security</td><td>1-2 days</td></tr>
+                <tr><td>Process management (<code>ps</code>, <code>kill</code>, <code>top</code>)</td><td>Controlling tools & exploits</td><td>1 day</td></tr>
+                <tr><td>Package management (<code>apt</code>, <code>dpkg</code>)</td><td>Installing security tools</td><td>1 day</td></tr>
+                <tr><td>Basic bash scripting</td><td>Automating recon & attacks</td><td>3-5 days</td></tr>
+                <tr><td>Text processing (<code>grep</code>, <code>awk</code>, <code>sed</code>)</td><td>Parsing tool output</td><td>2-3 days</td></tr>
+            </tbody>
+        </table>
+
+        <h4>Essential Linux Commands Cheat Sheet</h4>
+        <div class="pre-header">bash</div>
+        <pre><code># Navigation
+pwd                    # Where am I?
+ls -la                 # List all files with details
+cd /path               # Change directory
+find / -name "file"    # Search for files
+
+# File Operations
+cat file.txt           # View file contents
+head -n 20 file.txt    # First 20 lines
+tail -f log.txt        # Follow log in real-time
+grep "pattern" file    # Search inside files
+nano file.txt          # Edit file (beginner editor)
+
+# Permissions
+chmod +x script.sh     # Make executable
+chmod 600 secret.txt   # Owner read/write only
+sudo command           # Run as root (careful!)
+
+# Networking
+ifconfig               # Show network interfaces
+ip addr                # Modern network info
+ping google.com        # Test connectivity
+netstat -tulpn         # Show open ports
+ss -tulpn              # Modern alternative to netstat
+
+# Process Control
+ps aux                 # List all processes
+kill -9 PID            # Force kill a process
+htop                   # Pretty process viewer</code></pre>
+
+        <h3>Networking Fundamentals</h3>
+        <p>You can't hack what you don't understand. Networking is the backbone.</p>
+
+        <h4>Must-Know Concepts: OSI & TCP/IP Models</h4>
+        <table>
+            <thead><tr><th>OSI Model (7 Layers)</th><th>TCP/IP Model (4 Layers)</th></tr></thead>
+            <tbody>
+                <tr><td>7. Application</td><td rowspan="3">Application (HTTP, FTP, DNS, SSH)</td></tr>
+                <tr><td>6. Presentation</td></tr>
+                <tr><td>5. Session</td></tr>
+                <tr><td>4. Transport</td><td>Transport (TCP/UDP)</td></tr>
+                <tr><td>3. Network</td><td>Internet (IP, ICMP)</td></tr>
+                <tr><td>2. Data Link</td><td rowspan="2">Network Access (Ethernet, Wi-Fi)</td></tr>
+                <tr><td>1. Physical</td></tr>
+            </tbody>
+        </table>
+
+        <h4>Key Networking Knowledge</h4>
+        <table>
+            <thead><tr><th>Topic</th><th>Why It Matters</th></tr></thead>
+            <tbody>
+                <tr><td><strong>TCP vs UDP</strong></td><td>TCP is reliable (web, email); UDP is fast (streaming, gaming)</td></tr>
+                <tr><td><strong>Port Numbers</strong></td><td>22=SSH, 80=HTTP, 443=HTTPS, 445=SMB, 3389=RDP</td></tr>
+                <tr><td><strong>Subnetting & CIDR</strong></td><td>Understanding network ranges for scanning</td></tr>
+                <tr><td><strong>DNS</strong></td><td>Translates names→IPs; critical attack surface</td></tr>
+                <tr><td><strong>HTTP/HTTPS</strong></td><td>The web runs on this; essential for web app hacking</td></tr>
+                <tr><td><strong>ARP & MAC Addresses</strong></td><td>Local network communication</td></tr>
+                <tr><td><strong>DHCP</strong></td><td>How devices get IP addresses</td></tr>
+            </tbody>
+        </table>
+
+        <h3>Scripting Basics</h3>
+        <p>You need to automate. <strong>Python</strong> is the industry standard.</p>
+
+        <h4>Python for Security (Minimal Viable Skills)</h4>
+        <div class="pre-header">python</div>
+        <pre><code># 1. Working with files
+with open('targets.txt', 'r') as f:
+    for line in f:
+        print(f"Scanning {line.strip()}...")
+
+# 2. Making HTTP requests
+import requests
+response = requests.get('http://target.com')
+print(response.headers)
+
+# 3. Running system commands
+import subprocess
+result = subprocess.run(['nmap', '-sV', '192.168.1.1'], 
+                       capture_output=True, text=True)
+print(result.stdout)
+
+# 4. Basic socket programming
+import socket
+s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+s.connect(('target.com', 80))
+s.send(b'GET / HTTP/1.0\r\n\r\n')
+print(s.recv(1024))
+
+# 5. Parsing JSON
+import json
+data = json.loads(response.text)
+for item in data['results']:
+    print(item['name'])</code></pre>
+
+        <h4>Bash Scripting Essentials</h4>
+        <div class="pre-header">bash</div>
+        <pre><code>#!/bin/bash
+# Quick port scan script
+for port in {1..1024}; do
+    timeout 1 bash -c "echo >/dev/tcp/$1/$port" 2>/dev/null &&
+        echo "Port $port is OPEN"
+done</code></pre>
+
+        <h3>Setting Up Your Lab</h3>
+        <p><strong>Option A: Virtual Machine (Recommended for Beginners)</strong></p>
+        <ol>
+            <li>Download <a href="https://www.virtualbox.org/" target="_blank" rel="noopener">VirtualBox</a> — <strong>Free</strong></li>
+            <li>Download <a href="https://www.kali.org/get-kali/#kali-virtual-machines" target="_blank" rel="noopener">Kali Linux VM</a> — <strong>Free</strong></li>
+            <li>Download <a href="https://sourceforge.net/projects/metasploitable/" target="_blank" rel="noopener">Metasploitable 2</a> — <strong>Free</strong></li>
+            <li>Import both VMs into VirtualBox</li>
+            <li>Set both VMs to "Host-Only Network" so they can communicate</li>
+            <li>Boot up and verify: <code>ping &lt;metasploitable-ip&gt;</code></li>
+        </ol>
+
+        <p><strong>Option B: Cloud Lab</strong> — AWS Free Tier (t2.micro, free 12 months) or Google Cloud ($300 credits)</p>
+        <p><strong>Option C: Live USB</strong> — Write Kali ISO to USB with <a href="https://rufus.ie/" target="_blank" rel="noopener">Rufus</a></p>
+
+        <hr>
+
+        <!-- PRACTICE -->
+        <h2>🔨 Part 2: Practice</h2>
+
+        <h3>Lab 1.1: Linux Survival</h3>
+        <div class="pre-header">bash</div>
+        <pre><code># EXERCISE 1: File System Navigation
+find /etc -name "*.conf" -mtime -7
+
+# EXERCISE 2: Process Investigation
+ps aux | grep "^root"
+
+# EXERCISE 3: Network Discovery
+sudo arp-scan --localnet
+
+# EXERCISE 4: Script Creation
+# Write a bash script that:
+# - Takes an IP as argument
+# - Pings it to check if alive
+# - Scans ports 21,22,80,443
+# - Saves results to a file</code></pre>
+
+        <h3>Lab 1.2: Python Port Scanner</h3>
+        <div class="pre-header">python</div>
+        <pre><code>#!/usr/bin/env python3
+"""Simple TCP port scanner - your first security tool!"""
+import socket
+import sys
+
+def scan_port(host, port):
+    try:
+        sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        sock.settimeout(1)
+        result = sock.connect_ex((host, port))
+        if result == 0:
+            print(f"[+] Port {port}/tcp is OPEN")
+        sock.close()
+    except:
+        pass
+
+if __name__ == "__main__":
+    host = sys.argv[1] if len(sys.argv) > 1 else "127.0.0.1"
+    print(f"Scanning {host}...")
+    for port in range(1, 1025):
+        scan_port(host, port)</code></pre>
+
+        <hr>
+
+        <!-- AI TOOLS -->
+        <h2>🤖 Part 3: AI Tools, Prompts & Shortcuts</h2>
+
+        <h3>AI Prompt Templates for Beginners</h3>
+
+        <details>
+            <summary>Prompt: Linux Command Explanation</summary>
+            <div class="details-content">
+                <p><em>You are a Linux expert teaching a cybersecurity beginner. Explain what this command does, breaking down each part: [PASTE COMMAND]. Then explain when a penetration tester would use it.</em></p>
+            </div>
+        </details>
+
+        <details>
+            <summary>Prompt: Networking Concept Clarifier</summary>
+            <div class="details-content">
+                <p><em>Act as a cybersecurity instructor. Explain [CONCEPT, e.g., "TCP three-way handshake"] using a real-world analogy. Then explain how an attacker could exploit this process.</em></p>
+            </div>
+        </details>
+
+        <details>
+            <summary>Prompt: Error Debugger</summary>
+            <div class="details-content">
+                <p><em>I ran this command in Kali Linux and got this error: [PASTE COMMAND + ERROR]. Explain what went wrong in simple terms and how to fix it.</em></p>
+            </div>
+        </details>
+
+        <details>
+            <summary>Prompt: Study Plan Generator</summary>
+            <div class="details-content">
+                <p><em>Create a 2-week study plan for learning Linux basics focused on cybersecurity. I have [BEGINNER/INTERMEDIATE] experience. Include daily topics (30-60 min/day), hands-on exercises, and key commands to practice.</em></p>
+            </div>
+        </details>
+
+        <h3>AI Tools for Module 01</h3>
+        <table>
+            <thead><tr><th>Tool</th><th>Use For</th><th>Budget</th></tr></thead>
+            <tbody>
+                <tr><td><strong>ChatGPT / Claude</strong> (Free tier)</td><td>Explaining concepts, debugging errors</td><td><span class="badge-free">Free</span></td></tr>
+                <tr><td><strong>ShellGPT</strong> (<code>pip install shell-gpt</code>)</td><td>Generate shell commands from natural language</td><td><span class="badge-free">Free</span></td></tr>
+                <tr><td><strong>ExplainShell.com</strong></td><td>Breaks down any Linux command visually</td><td><span class="badge-free">Free</span></td></tr>
+                <tr><td><strong>GitHub Copilot</strong> (Free for students)</td><td>Write Python/Bash scripts faster</td><td><span class="badge-free">Free*</span></td></tr>
+                <tr><td><strong>Warp Terminal</strong> (Free)</td><td>AI-powered terminal with explanations</td><td><span class="badge-free">Free</span></td></tr>
+            </tbody>
+        </table>
+
+        <h3>AI Shortcuts</h3>
+        <div class="pre-header">bash</div>
+        <pre><code># Use AI to generate commands from plain English
+sgpt "scan all open ports on 192.168.1.1 and save to file"
+# → AI generates: nmap -p- 192.168.1.1 -oN scan_results.txt
+
+# Use AI to explain complex man pages
+sgpt "explain what nmap -sS -sV -O -p- means"</code></pre>
+
+        <h3>Speed Learning Tips</h3>
+        <ol>
+            <li><strong>"Explain it to me like I'm 12"</strong> — Use this prompt suffix for any concept</li>
+            <li><strong>"What's the intuition behind..."</strong> — For understanding WHY, not just HOW</li>
+            <li><strong>"Generate 5 practice exercises for..."</strong> — Create your own labs</li>
+            <li><strong>"Compare X and Y in a table"</strong> — Fast comparison learning</li>
+            <li><strong>"Quiz me on..."</strong> — Active recall with AI</li>
+        </ol>
+
+        <hr>
+
+        <h2>📋 Module 01 Checklist</h2>
+        <ul class="checklist">
+            <li>Can navigate Linux filesystem confidently</li>
+            <li>Understand file permissions and can modify them</li>
+            <li>Can write a basic Python script</li>
+            <li>Can write a basic Bash script</li>
+            <li>Understand TCP/IP, ports, and the OSI model</li>
+            <li>Have Kali Linux running in a VM</li>
+            <li>Can ping your Metasploitable target</li>
+            <li>Have used AI to explain at least 5 new concepts</li>
+            <li>Completed the port scanner Python exercise</li>
+        </ul>
+
+        <h2>📚 Free Resources</h2>
+        <table>
+            <thead><tr><th>Resource</th><th>Link</th></tr></thead>
+            <tbody>
+                <tr><td>Kali Linux Revealed (Free Book)</td><td><a href="https://www.offsec.com/kali-training/" target="_blank" rel="noopener">offsec.com/kali-training</a></td></tr>
+                <tr><td>Linux Journey (Interactive)</td><td><a href="https://linuxjourney.com/" target="_blank" rel="noopener">linuxjourney.com</a></td></tr>
+                <tr><td>OverTheWire Bandit (Linux CTF)</td><td><a href="https://overthewire.org/wargames/bandit/" target="_blank" rel="noopener">overthewire.org/wargames/bandit</a></td></tr>
+                <tr><td>Python for Everybody (Free Course)</td><td><a href="https://www.py4e.com/" target="_blank" rel="noopener">py4e.com</a></td></tr>
+                <tr><td>SANS Cyber Aces (Free)</td><td><a href="https://www.cyberaces.org/" target="_blank" rel="noopener">cyberaces.org</a></td></tr>
+                <tr><td>Professor Messer Network+ (Free Videos)</td><td><a href="https://www.youtube.com/@professormesser" target="_blank" rel="noopener">YouTube</a></td></tr>
+            </tbody>
+        </table>
+
+        <div class="callout callout-tip">
+            <strong>💡 Pro Tip:</strong> Spend 70% of your time on PRACTICE, 20% on THEORY, and 10% learning AI tools. The terminal should be your second home.
+        </div>
+
+        <div class="nav-buttons">
+            <a href="../index.html" class="nav-btn prev">Course Home</a>
+            <a href="02-reconnaissance.html" class="nav-btn next">Module 02: Reconnaissance</a>
+        </div>
+    </div>
+</div>
+
+<button class="back-to-top" aria-label="Back to top">↑</button>
+<script src="../js/app.js"></script>
+<script src="../js/progress.js"></script>
+</body>
+</html>

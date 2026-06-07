@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Progress Dashboard — Track your CyberSkills course completion, module progress, checklist items, and CTF challenge points">
+<meta name="color-scheme" content="dark light">
+<title>📊 Progress Dashboard — CyberSkills Kali Linux</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="📊 Progress Dashboard — Track Your CyberSkills Course Completion">
+<meta property="og:description" content="Track your progress through the CyberSkills Kali Linux course. Module completion, checklist items, CTF challenge points, and achievement ranks.">
+<meta property="og:site_name" content="CyberSkills Kali Linux">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://advent06564.github.io/cyber-chop/modules/progress.html">
+<meta property="og:image" content="https://advent06564.github.io/cyber-chop/images/og-banner.svg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/svg+xml">
+<meta name="twitter:image" content="https://advent06564.github.io/cyber-chop/images/og-banner.svg">
+<meta property="og:image:alt" content="CyberSkills Kali Linux — cybersecurity course banner with shield and lock icon on dark background">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="📊 Progress Dashboard — CyberSkills Kali Linux">
+<meta name="twitter:description" content="Module completion, CTF points, achievement ranks. localStorage-powered progress tracking for your cybersecurity journey.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://advent06564.github.io/cyber-chop/modules/progress.html">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔐</text></svg>">
+</head>
+<body>
+<nav class="sidebar" aria-label="Course navigation">
+    <div class="sidebar-header"><a href="../index.html" class="logo"><span class="icon">🔐</span><span>CyberSkills</span></a><div class="subtitle">Kali Linux Edition</div></div>
+    <div class="sidebar-nav">
+        <div class="nav-section">Course Home</div><a href="../index.html">🏠 Course Overview</a>
+        <div class="nav-section">Core Modules</div>
+        <a href="01-foundations.html">01 Foundations & Setup</a>
+        <a href="02-reconnaissance.html">02 Reconnaissance</a>
+        <a href="03-vulnerability-analysis.html">03 Vulnerability Analysis</a>
+        <a href="04-web-app-security.html">04 Web App Security</a>
+        <a href="05-exploitation.html">05 Exploitation</a>
+        <a href="06-passwords-wireless.html">06 Password & Wireless</a>
+        <a href="07-defense-forensics.html">07 Defense & Forensics</a>
+        <div class="nav-section">Career</div>
+        <a href="08-soft-skills.html">08 Soft Skills & Career</a>
+        <a href="09-budget-paths.html">09 Learning Paths</a>
+        <div class="nav-section">Resources</div>
+        <a href="ai-prompt-library.html">🤖 AI Prompt Library</a>
+        <a href="ctf-challenges.html">🏴 CTF Challenge Arena</a>
+        <a href="quiz.html">📝 Knowledge Quiz</a>
+        <div class="nav-section">Tools</div>
+        <a href="progress.html" class="active">📊 Progress Dashboard</a>
+    </div>
+    <div class="sidebar-footer"><button id="theme-toggle" class="theme-toggle">🌙 Dark Mode</button></div>
+</nav>
+<div class="sidebar-overlay"></div>
+<div class="main-content" role="main">
+    <div class="top-bar"><button id="menu-toggle" class="menu-toggle">☰</button><strong>📊 Progress Dashboard</strong></div>
+    <div class="content-container">
+        <div class="breadcrumbs"><a href="../index.html">Home</a> / <strong>Progress Dashboard</strong></div>
+
+        <div class="module-header">
+            <h1>📊 Your Progress Dashboard</h1>
+            <div class="module-meta">
+                <span id="dash-rank" class="rank-badge">🟢 Script Kiddie</span>
+            </div>
+        </div>
+
+        <p style="text-align:center;color:var(--text-muted)">Track your journey through the Cybersecurity Skills Challenger. Toggle checkboxes on module pages to update progress. Data saved to your browser's localStorage.</p>
+
+        <!-- Circle Progress -->
+        <div class="progress-circle">
+            <svg class="progress-circle-svg" viewBox="0 0 160 160">
+                <circle class="progress-circle-bg" cx="80" cy="80" r="70"></circle>
+                <circle class="progress-circle-fg" cx="80" cy="80" r="70"></circle>
+            </svg>
+            <div class="progress-circle-center">
+                <span id="dash-circle-pct" class="progress-circle-pct">0%</span>
+                <span id="dash-circle-text" class="progress-circle-sub">0/0 tasks</span>
+            </div>
+        </div>
+
+        <!-- Summary Stats -->
+        <div class="dashboard-grid">
+            <div class="stat-card">
+                <div class="stat-value" id="dash-modules-done">0/9</div>
+                <div class="stat-label">Modules Complete</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="dash-ctf-score">0</div>
+                <div class="stat-label">CTF Points</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="dash-ctf-challenges">0/21</div>
+                <div class="stat-label">CTF Challenges</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="dash-stat-overall" style="font-size:1.5rem;background:none;">—</div>
+                <div class="stat-label">Overall Progress</div>
+            </div>
+        </div>
+
+        <!-- Overall Bar -->
+        <div class="dash-bar-wrap">
+            <div class="dash-bar">
+                <div id="dash-bar-fill" class="dash-bar-fill" style="width:0%"></div>
+            </div>
+        </div>
+
+        <!-- Module Progress -->
+        <h2>📚 Module Progress</h2>
+        <table>
+            <thead><tr><th>#</th><th>Module</th><th>Progress</th><th>%</th><th>Status</th></tr></thead>
+            <tbody id="dash-module-details">
+                <tr><td colspan="5" style="text-align:center;color:var(--text-muted);">Visit module pages and click checklist items to start tracking progress.</td></tr>
+            </tbody>
+        </table>
+
+        <!-- CTF Progress -->
+        <h2>🏴 CTF Challenge Tracker</h2>
+        <table>
+            <thead><tr><th>ID</th><th>Challenge</th><th>Points</th><th>Done</th><th>Toggle</th></tr></thead>
+            <tbody id="dash-ctf-details">
+                <tr><td colspan="5" style="text-align:center;color:var(--text-muted);">Mark challenges as complete on this page or the CTF Arena.</td></tr>
+            </tbody>
+        </table>
+
+        <!-- How It Works -->
+        <h2>💡 How Tracking Works</h2>
+        <div class="card">
+            <ol style="margin-left:var(--space-lg)">
+                <li><strong>Checklist items</strong> — Click any ☐ on a module page to mark it complete. They turn green with a strikethrough. Click again to undo.</li>
+                <li><strong>Module completion</strong> — When all checklist items are done, the module auto-completes. Or use the "Mark Complete" toggle at the bottom of each module page.</li>
+                <li><strong>CTF challenges</strong> — Click "Mark Complete" buttons on the CTF Arena page, or toggle them right here on the dashboard.</li>
+                <li><strong>Persistent storage</strong> — All progress saved to your browser's localStorage. No account needed. Won't sync across devices.</li>
+            </ol>
+        </div>
+
+        <div class="callout callout-warn">
+            <strong>⚠️ Data Warning:</strong> Progress is stored in your browser's localStorage. Clearing browser data will reset all progress. Use the backup feature (copy/paste from localStorage) if you need to preserve data.
+        </div>
+
+        <!-- Reset -->
+        <button id="dash-reset" class="dash-reset">🔄 Reset All Progress</button>
+
+    </div>
+</div>
+<button class="back-to-top" aria-label="Back to top">↑</button>
+<script src="../js/app.js"></script>
+<script src="../js/progress.js"></script>
+</body>
+</html>
