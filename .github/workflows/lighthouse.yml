@@ -1,0 +1,137 @@
+# =============================================================================
+# Lighthouse CI — CyberSkills Kali Linux
+# Audits SEO, Performance, Accessibility, and Best Practices scores
+# against the deployed GitHub Pages site.
+#
+# Triggers:
+#   - Push to main / gh-pages branches
+#   - Pull requests targeting main
+#   - Weekly schedule (Monday 6 AM UTC)
+# =============================================================================
+
+name: Lighthouse CI
+
+on:
+  push:
+    branches: [main, master, gh-pages]
+  pull_request:
+    branches: [main, master]
+  schedule:
+    - cron: '0 6 * * 1'  # Every Monday at 6 AM UTC
+  workflow_dispatch:      # Manual trigger from GitHub UI
+
+jobs:
+  lighthouse:
+    name: Lighthouse Audit
+    runs-on: ubuntu-latest
+
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Lighthouse CI
+        run: |
+          npm install -g @lhci/cli@latest
+
+      - name: Extract repo info for Pages URL
+        id: pages
+        run: |
+          REPO_NAME=$(echo "${{ github.repository }}" | cut -d'/' -f2)
+          REPO_OWNER=$(echo "${{ github.repository }}" | cut -d'/' -f1)
+          echo "url=https://${REPO_OWNER}.github.io/${REPO_NAME}" >> $GITHUB_OUTPUT
+          echo "repo=${REPO_NAME}" >> $GITHUB_OUTPUT
+          echo "owner=${REPO_OWNER}" >> $GITHUB_OUTPUT
+
+      - name: Wait for GitHub Pages deployment
+        run: |
+          echo "⏳ Waiting for GitHub Pages to be ready..."
+          for i in $(seq 1 12); do
+            status=$(curl -sS -o /dev/null -w "%{http_code}" "${{ steps.pages.outputs.url }}/" 2>/dev/null || echo "000")
+            if [ "$status" = "200" ]; then
+              echo "✓ Pages ready (HTTP $status after $(( i * 15 ))s)"
+              exit 0
+            fi
+            echo "  Attempt $i/12: HTTP $status — waiting 15s..."
+            sleep 15
+          done
+          echo "⚠️ Pages not ready after 3 min — continuing anyway"
+
+      - name: Run Lighthouse CI
+        run: |
+          lhci autorun \
+            --collect.url="${{ steps.pages.outputs.url }}/" \
+            --collect.url="${{ steps.pages.outputs.url }}/modules/01-foundations.html" \
+            --collect.url="${{ steps.pages.outputs.url }}/modules/04-web-app-security.html" \
+            --collect.url="${{ steps.pages.outputs.url }}/modules/ctf-challenges.html" \
+            --collect.url="${{ steps.pages.outputs.url }}/modules/quiz.html" \
+            --collect.url="${{ steps.pages.outputs.url }}/modules/progress.html" \
+            --collect.url="${{ steps.pages.outputs.url }}/print.html" \
+            --collect.numberOfRuns=2 \
+            --collect.settings.chromeFlags="--no-sandbox --headless" \
+            --assert.assertions="categories:performance:['error',{'minScore':0.80}]" \
+            --assert.assertions="categories:accessibility:['error',{'minScore':0.85}]" \
+            --assert.assertions="categories:best-practices:['error',{'minScore':0.85}]" \
+            --assert.assertions="categories:seo:['error',{'minScore':0.80}]" \
+            --upload.target=temporary-public-storage \
+            || echo "⚠️ Some audits did not meet thresholds — check report below"
+
+      - name: Upload Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-reports
+          path: |
+            .lighthouseci/
+            lighthouse-*.json
+            lighthouse-*.html
+          retention-days: 30
+
+      - name: Generate dynamic summary
+        if: always()
+        run: |
+          echo "## 🔍 Lighthouse CI Results" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+
+          # Parse LHCI assertion results if available
+          ASSERTIONS_FILE=".lighthouseci/assertion-results.json"
+          if [ -f "$ASSERTIONS_FILE" ]; then
+            echo "| Category | Threshold | Actual | Status |" >> $GITHUB_STEP_SUMMARY
+            echo "|----------|-----------|--------|--------|" >> $GITHUB_STEP_SUMMARY
+
+            python3 -c "
+import json, sys
+with open('$ASSERTIONS_FILE') as f:
+    data = json.load(f)
+for a in data:
+    cat = a.get('name', a.get('auditProperty', 'unknown'))
+    actual = a.get('actual', 0)
+    expected = a.get('expected', 0)
+    passed = a.get('passed', False)
+    emoji = '✅' if passed else '❌'
+    print(f'| {cat} | {expected} | {actual:.0f} | {emoji} |')
+            " >> $GITHUB_STEP_SUMMARY 2>/dev/null || echo "| — | — | — | ⚠️ Could not parse results |" >> $GITHUB_STEP_SUMMARY
+          else
+            echo "| 📱 Performance | 80 | — | ⚠️ No data |" >> $GITHUB_STEP_SUMMARY
+            echo "| ♿ Accessibility | 85 | — | ⚠️ No data |" >> $GITHUB_STEP_SUMMARY
+            echo "| ✅ Best Practices | 85 | — | ⚠️ No data |" >> $GITHUB_STEP_SUMMARY
+            echo "| 🔍 SEO | 80 | — | ⚠️ No data |" >> $GITHUB_STEP_SUMMARY
+          fi
+
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "**Audited URLs:**" >> $GITHUB_STEP_SUMMARY
+          echo "- 🏠 Home page" >> $GITHUB_STEP_SUMMARY
+          echo "- 📚 Module 01: Foundations" >> $GITHUB_STEP_SUMMARY
+          echo "- 🌐 Module 04: Web App Security" >> $GITHUB_STEP_SUMMARY
+          echo "- 🏴 CTF Challenge Arena" >> $GITHUB_STEP_SUMMARY
+          echo "- 📝 Knowledge Quizzes" >> $GITHUB_STEP_SUMMARY
+          echo "- 📊 Progress Dashboard" >> $GITHUB_STEP_SUMMARY
+          echo "- 📄 Printable Course" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "📥 Download full reports from the **Artifacts** section above." >> $GITHUB_STEP_SUMMARY

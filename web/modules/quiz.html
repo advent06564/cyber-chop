@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Interactive Assessment Quizzes — 90 questions across 9 cybersecurity modules with instant scoring">
+<meta name="color-scheme" content="dark light">
+<title>📝 Quizzes — CyberSkills Kali Linux</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="📝 Assessment Quizzes — 90 Cybersecurity Questions Across 9 Modules">
+<meta property="og:description" content="90 multiple-choice questions with instant scoring and answer explanations. Test your knowledge across all 9 cybersecurity modules.">
+<meta property="og:site_name" content="CyberSkills Kali Linux">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://advent06564.github.io/cyber-chop/modules/quiz.html">
+<meta property="og:image" content="https://advent06564.github.io/cyber-chop/images/og-banner.svg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/svg+xml">
+<meta name="twitter:image" content="https://advent06564.github.io/cyber-chop/images/og-banner.svg">
+<meta property="og:image:alt" content="CyberSkills Kali Linux — cybersecurity course banner with shield and lock icon on dark background">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="📝 Cybersecurity Quizzes — 90 Questions, 9 Modules">
+<meta name="twitter:description" content="Interactive multiple-choice quizzes covering theory, tool usage, and methodology. Instant scoring with explanations.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://advent06564.github.io/cyber-chop/modules/quiz.html">
+<link rel="stylesheet" href="../css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📝</text></svg>">
+<style>
+.quiz-container { max-width:900px; margin:0 auto; }
+.quiz-selector { display:flex; gap:var(--space-sm); flex-wrap:wrap; margin-bottom:var(--space-xl); }
+.quiz-selector button { padding:var(--space-sm) var(--space-lg); border-radius:var(--border-radius); border:2px solid var(--border-color); background:var(--bg-card); color:var(--text-primary); cursor:pointer; font-weight:600; transition:all var(--transition-fast); }
+.quiz-selector button:hover, .quiz-selector button.active { border-color:var(--accent); background:var(--accent-soft); }
+.question-block { background:var(--bg-card); border:1px solid var(--border-color); border-radius:var(--border-radius); padding:var(--space-lg); margin-bottom:var(--space-md); }
+.question-block.correct { border-color:var(--green); background:var(--green-soft); }
+.question-block.incorrect { border-color:var(--accent); background:var(--accent-soft); }
+.question-num { font-size:0.8rem; color:var(--accent); font-weight:700; margin-bottom:var(--space-xs); }
+.question-text { font-weight:600; margin-bottom:var(--space-md); }
+.options { display:flex; flex-direction:column; gap:var(--space-xs); }
+.option { padding:var(--space-sm) var(--space-md); border:1px solid var(--border-color); border-radius:var(--border-radius); cursor:pointer; transition:all var(--transition-fast); display:flex; align-items:center; gap:var(--space-sm); }
+.option:hover { background:var(--bg-tertiary); }
+.option.selected { border-color:var(--blue); background:var(--blue-soft); }
+.option.correct-answer { border-color:var(--green);background:var(--green-soft);font-weight:600; }
+.option.wrong-answer { border-color:var(--accent);background:var(--accent-soft); }
+.option.disabled { pointer-events:none; opacity:0.7; }
+.explanation { margin-top:var(--space-md); padding:var(--space-md); background:var(--bg-secondary); border-radius:var(--border-radius); border-left:3px solid var(--blue); display:none; font-size:0.9rem; }
+.explanation.visible { display:block; }
+.score-bar { background:var(--bg-card); border:2px solid var(--border-color); border-radius:var(--border-radius); padding:var(--space-lg); margin-bottom:var(--space-xl); text-align:center; }
+.score-num { font-size:2.5rem; font-weight:800; color:var(--accent); }
+.score-label { color:var(--text-muted); font-size:0.9rem; }
+.submit-btn { background:var(--accent); color:#fff; border:none; padding:var(--space-md) var(--space-xl); border-radius:var(--border-radius); font-size:1rem; font-weight:700; cursor:pointer; width:100%; transition:all var(--transition-fast); }
+.submit-btn:hover { background:var(--accent-hover); transform:translateY(-1px); }
+.submit-btn:disabled { opacity:0.5; cursor:not-allowed; }
+</style>
+</head>
+<body>
+<nav class="sidebar" aria-label="Course navigation">
+    <div class="sidebar-header"><a href="../index.html" class="logo"><span class="icon">🔐</span><span>CyberSkills</span></a><div class="subtitle">Kali Linux Edition</div></div>
+    <div class="sidebar-nav">
+        <div class="nav-section">Course Home</div><a href="../index.html">🏠 Course Overview</a>
+        <div class="nav-section">Core Modules</div>
+        <a href="01-foundations.html">01 Foundations</a><a href="02-reconnaissance.html">02 Reconnaissance</a><a href="03-vulnerability-analysis.html">03 Vuln Analysis</a><a href="04-web-app-security.html">04 Web App Security</a><a href="05-exploitation.html">05 Exploitation</a><a href="06-passwords-wireless.html">06 Passwords</a><a href="07-defense-forensics.html">07 Defense</a>
+        <div class="nav-section">Career</div><a href="08-soft-skills.html">08 Soft Skills</a><a href="09-budget-paths.html">09 Learning Paths</a>
+        <div class="nav-section">Resources</div><a href="ai-prompt-library.html">🤖 AI Library</a><a href="ctf-challenges.html">🏴 CTF Arena</a><a href="quiz.html" class="active">📝 Quizzes</a><a href="progress.html">📊 Progress Dashboard</a>
+    </div>
+    <div class="sidebar-footer"><button id="theme-toggle" class="theme-toggle">🌙 Dark Mode</button></div>
+</nav>
+<div class="sidebar-overlay"></div>
+<div class="main-content" role="main">
+<div class="top-bar"><button id="menu-toggle" class="menu-toggle">☰</button><strong>📝 Quizzes</strong></div>
+<div class="content-container">
+<div class="breadcrumbs"><a href="../index.html">Home</a> / <strong>Quizzes</strong></div>
+<div class="module-header"><h1>📝 Assessment Quizzes</h1><div class="module-meta"><span class="meta-tag meta-level">📊 90 Questions</span><span class="meta-tag meta-category">🎯 9 Modules</span></div></div>
+<p>Select a module below to start the quiz. Each quiz has 10 multiple-choice questions. Select your answers and click <strong>Submit</strong> to see your score, correct answers, and explanations.</p>
+
+<div class="quiz-selector" id="quiz-selector"></div>
+
+<div id="score-display" class="score-bar" style="display:none">
+    <div class="score-num" id="score-num">0/10</div>
+    <div class="score-label" id="score-label"></div>
+</div>
+
+<div id="quiz-content" class="quiz-container"></div>
+
+<button id="submit-btn" class="submit-btn" style="display:none">Submit Answers</button>
+<button id="retry-btn" class="submit-btn" style="display:none;margin-top:var(--space-md);background:var(--bg-tertiary);color:var(--text-primary);border:2px solid var(--border-color)" onclick="resetQuiz()">🔄 Retake This Quiz</button>
+</div></div>
+<button class="back-to-top">↑</button>
+
+<script src="../js/app.js"></script>
+<script src="../js/progress.js"></script>
+<script>
+const quizzes = {
+    'M01': { title:'Module 01: Foundations & Pre-Requisites', questions:[
+        {q:'What does the "C" in the CIA Triad stand for?',o:['Confidentiality','Control','Compliance','Certification'],a:0,ex:'The CIA Triad: Confidentiality (only authorized access), Integrity (data not tampered), Availability (systems accessible).'},
+        {q:'You need to find all .conf files in /etc modified in the last 7 days. Which command?',o:['ls -la /etc/*.conf','find /etc -name "*.conf" -mtime -7','grep -r "*.conf" /etc','locate *.conf /etc'],a:1,ex:'find -name matches filename, -mtime -7 finds files modified within 7 days. ls only lists current dir.'},
+        {q:'A file has permissions -rwxr-x---. Who can execute it?',o:['Only the owner','The owner and group members','Everyone','Only root'],a:1,ex:'Owner (rwx=read,write,execute) + Group (r-x=read,execute). Others (---) cannot. Group members CAN execute.'},
+        {q:'Which OSI layer does TCP operate at?',o:['Layer 2 — Data Link','Layer 3 — Network','Layer 4 — Transport','Layer 7 — Application'],a:2,ex:'TCP at Layer 4 (Transport) ensures reliable delivery. IP at Layer 3. HTTP/SSH at Layer 7. Ethernet at Layer 2.'},
+        {q:'What is the default port for SSH?',o:['21','22','23','443'],a:1,ex:'22=SSH, 21=FTP, 23=Telnet, 80=HTTP, 443=HTTPS, 445=SMB, 3306=MySQL, 3389=RDP.'},
+        {q:'To connect to port 80 and send HTTP GET, which Python library is most appropriate?',o:['os','subprocess','socket','json'],a:2,ex:'socket gives low-level TCP control. While requests is even easier for HTTP, socket is the raw networking library.'},
+        {q:'In VirtualBox, which mode lets Kali + Metasploitable communicate while isolated from your host network?',o:['NAT','Bridged Adapter','Host-Only Adapter','Internal Network'],a:2,ex:'Host-Only = private network between host + VMs. NAT shares host IP. Bridged uses real network. Internal is VM-to-VM only.'},
+        {q:'What does ps aux | grep "^root" do?',o:['Lists all processes searching for "root" anywhere','Kills all root processes','Shows only processes owned by root','Lists files owned by root'],a:2,ex:'^root matches lines STARTING with root (the first column = owner). Effectively filters to root-owned processes only.'},
+        {q:'What does chmod 600 secret.txt do?',o:['Makes file executable for everyone','Grants everyone full access','Deletes the file','Makes file readable/writable only by owner'],a:3,ex:'6=read(4)+write(2) for owner, 0= nothing for group, 0=nothing for others. Most restrictive usable permission.'},
+        {q:'Which free AI tool generates shell commands from natural language?',o:['Burp Suite','Wireshark','ShellGPT','Metasploit'],a:2,ex:'ShellGPT (pip install shell-gpt) converts plain English to terminal commands. E.g., "scan all ports on 192.168.1.1" → nmap command.'}
+    ]},
+    'M02': { title:'Module 02: Reconnaissance', questions:[
+        {q:'What is the PRIMARY difference between passive and active reconnaissance?',o:['Passive does NOT directly interact with the target; active does','Passive uses tools; active uses manual methods','Passive is illegal; active is legal','Passive is faster than active'],a:0,ex:'Passive = public sources (WHOIS, Shodan, crt.sh) — no packets sent to target. Active = direct probes (Nmap, DNS queries) — leaves logs.'},
+        {q:'Which Nmap scan type sends only a SYN packet and never completes the handshake?',o:['-sT (TCP Connect)','-sU (UDP Scan)','-sS (SYN Stealth)','-sP (Ping Scan)'],a:2,ex:'SYN stealth sends SYN, receives SYN-ACK, sends RST (no ACK). Faster, harder to detect. Requires root. TCP Connect completes the handshake.'},
+        {q:'Which tool harvests email addresses from public sources?',o:['Nmap','theHarvester','Nikto','John the Ripper'],a:1,ex:'theHarvester gathers emails, names, subdomains from Google, LinkedIn, and other public sources. 100% passive recon.'},
+        {q:'What does nmap -sV 192.168.1.1 do?',o:['SYN stealth scan','OS fingerprinting','Vulnerability scanning','Service/version detection'],a:3,ex:'-sV probes open ports to identify services and versions (e.g., "Apache 2.4.7" not just "port 80 open").'},
+        {q:'What does a successful DNS zone transfer (AXFR) reveal?',o:['All user passwords','The complete list of DNS records for a domain','Physical server locations','SSL certificates'],a:1,ex:'Zone transfer copies ALL DNS records (A, MX, NS, CNAME, TXT). Reveals subdomains, mail servers, internal infrastructure.'},
+        {q:'What does WHOIS typically NOT provide?',o:['Current web server OS','Registrar information','Domain registration date','Registrant contact info'],a:0,ex:'WHOIS tells WHO owns the domain and when. It does NOT reveal the server OS. Use Nmap or Shodan for that.'},
+        {q:'Which Nmap timing template is slowest and best for IDS evasion?',o:['T1 (Sneaky)','T3 (Normal)','T0 (Paranoid)','T5 (Insane)'],a:2,ex:'T0=Paranoid (5 min between probes), T1=Sneaky (15 sec), T3=Normal, T5=Insane (5ms). T0 is extremely slow but hardest to detect.'},
+        {q:'Which tool provides comprehensive SMB enumeration?',o:['nmap --script smb-vuln-ms17-010','gobuster','theHarvester','enum4linux'],a:3,ex:'enum4linux -a target does full SMB enumeration: users, shares, password policy, OS info, groups. Wrapper around Samba tools.'},
+        {q:'Which free service discovers subdomains via certificate transparency logs?',o:['Shodan','crt.sh','VirusTotal','Have I Been Pwned'],a:1,ex:'crt.sh queries Certificate Transparency logs. Visit: crt.sh/?q=%25.target.com. Reveals subdomains 100% passively.'},
+        {q:'Best AI prompt for analyzing Nmap results?',o:['"Tell me if this server is online"','"You are a senior pentester. Analyze this Nmap output: services, likely vulns, next steps. [PASTE OUTPUT]"','"Hack this target"','"Is port 80 open?"'],a:1,ex:'Best prompts: establish a role, provide context, ask specific questions. Vague prompts = vague answers. Always paste actual output.'}
+    ]},
+    'M03': { title:'Module 03: Vulnerability Analysis', questions:[
+        {q:'A vulnerability with CVSS score 9.5 is classified as?',o:['Low','Medium','High','Critical'],a:3,ex:'CVSS: 0.1-3.9=Low, 4.0-6.9=Medium, 7.0-8.9=High, 9.0-10.0=Critical. 9.5 = patch IMMEDIATELY — likely remotely exploitable, no auth needed.'},
+        {q:'Which is a free, open-source alternative to Nessus?',o:['OpenVAS / Greenbone','Burp Suite','Wireshark','SQLMap'],a:0,ex:'OpenVAS (Greenbone) is the leading free vulnerability scanner. Install: sudo apt install openvas && sudo gvm-setup.'},
+        {q:'Scanner says Apache 2.4.7 is vulnerable, but manual testing shows it is NOT exploitable. This is a:',o:['True Positive','True Negative','False Positive','False Negative'],a:2,ex:'False Positive = scanner flags a vuln that does not exist. Common cause: Linux backports fixes without changing version numbers.'},
+        {q:'What does Nikto primarily scan?',o:['Network ports','Web servers for misconfigurations and outdated software','Windows Active Directory','Wi-Fi networks'],a:1,ex:'Nikto checks web servers for outdated software, dangerous files, misconfigurations. Usage: nikto -h http://target. Noisy — use when stealth is not required.'},
+        {q:'What does searchsploit -m do?',o:['Search for Metasploit modules','Mirrors (copies) an exploit to your current directory','Modifies an exploit','Runs the exploit immediately'],a:1,ex:'-m copies the exploit file from Exploit-DB to your working directory for examination/modification. Use -x to examine without copying.'},
+        {q:'Which Nmap command runs vulnerability-specific scripts?',o:['nmap -sV target','nmap -A target','nmap -sn target','nmap --script vuln target'],a:3,ex:'--script vuln runs all NSE vuln scripts (Heartbleed, Shellshock, EternalBlue, etc.). -sV only detects versions.'},
+        {q:'During a pentest you find: (1)SQLi on public login, (2)weak SSH MAC, (3)exposed phpinfo. Highest priority?',o:['SQL injection on the public login page','Weak SSH MAC algorithms','Exposed phpinfo.php','All are equal'],a:0,ex:'SQLi on a PUBLIC-facing auth endpoint is critical — externally accessible, can compromise entire DB including credentials. SSH MAC is internal. Prioritize external, unauthenticated, high-impact vulns first.'},
+        {q:'In CVE-2024-12345, what does "2024" represent?',o:['The severity score','The year the CVE was assigned','Number of affected systems','CVSS version'],a:1,ex:'CVE-YYYY-NNNNN: first part is the assignment year (not necessarily discovery year or year vuln was introduced).'},
+        {q:'The vulnerability management lifecycle has which four phases?',o:['Scan → Exploit → Report → Profit','Asset Discovery → Scan → Assess & Prioritize → Remediate (then Verify)','Recon → Scan → Attack → Exfiltrate','Install → Configure → Run → Monitor'],a:1,ex:'1)Discover assets, 2)Scan for vulns, 3)Assess/prioritize by risk, 4)Remediate. Then VERIFY fix worked and loop back. Continuous process.'},
+        {q:'When using AI to analyze scanner output, what is the most important precaution?',o:['Always trust AI over your own judgment','Feed raw output without anonymization','Manually verify AI-suggested findings before reporting','Skip verification if AI sounds confident'],a:2,ex:'AI can hallucinate or miss context. Always manually verify critical/high findings. Never put client data in public AI tools.'}
+    ]},
+    'M04': { title:'Module 04: Web Application Security', questions:[
+        {q:'Which OWASP Top 10 category includes SQL injection, XSS, and command injection?',o:['A03: Injection','A01: Broken Access Control','A05: Security Misconfiguration','A10: SSRF'],a:0,ex:'A03: Injection = untrusted data sent to an interpreter (SQL→DB, XSS→Browser, CMDi→OS). Fix: parameterized queries, output encoding, input validation.'},
+        {q:'Inputting admin\' -- in a vulnerable login username field does what?',o:['Crashes the server','Does nothing','Logs in as admin without a password','Creates a new admin account'],a:2,ex:'-- starts a SQL comment. Query: SELECT * FROM users WHERE username=\'admin\' --\' AND password=\'anything\' — password check is commented out.'},
+        {q:'Which Burp Suite tab lets you manually modify and resend a single HTTP request?',o:['Proxy','Intruder','Sequencer','Repeater'],a:3,ex:'Repeater = manual iterative testing. Intruder = automated fuzzing. Proxy = interception. Sequencer = token analysis.'},
+        {q:'Which XSS type stores the payload in the database, affecting ALL visitors?',o:['Reflected XSS','Stored XSS','DOM-based XSS','Blind XSS'],a:1,ex:'Stored/Persistent XSS = payload saved to DB (comment field, profile). Every user viewing it gets exploited. Reflected = in URL parameter.'},
+        {q:'What does sqlmap -r request.txt --dbs do?',o:['Runs all exploits','Dumps all data','Lists all databases on the server','Resets the database'],a:2,ex:'--dbs enumerates database names. Workflow: --dbs → -D dbname --tables → -D dbname -T table --columns → -C cols --dump.'},
+        {q:'HTTP 403 response means:',o:['Access forbidden — resource exists but you are not authorized','Page not found','Server is down','Request was malformed'],a:0,ex:'403=Forbidden (authenticated but lacks permission). 404=Not Found (does not exist). A 403 on /admin/ reveals the endpoint EXISTS — a hint!'},
+        {q:'What is DVWA?',o:['Commercial pentest tool','Database management system','Firewall tool','Intentionally vulnerable web app for practice'],a:3,ex:'DVWA (Damn Vulnerable Web App) lets you legally practice SQLi, XSS, CSRF, CMDi, file inclusion at various difficulty levels.'},
+        {q:'What does CSRF allow an attacker to do?',o:['Steal cookies','Force an authenticated victim to perform unwanted actions','Inject SQL','Read server files'],a:1,ex:'CSRF tricks logged-in users into unknowingly submitting requests (transfer money, change email). Mitigation: CSRF tokens, SameSite cookies.'},
+        {q:'OWASP ZAP\'s primary advantage over Burp Suite Community Edition:',o:['Better manual testing interface','More expensive','Free automated active scanning','Windows-only'],a:2,ex:'ZAP includes free automated scanning. Burp Community does not (Pro only). But Burp has better manual testing. Use BOTH.'},
+        {q:'Best AI prompt approach for generating XSS payloads?',o:['"Write XSS payloads"','"Generate 10 XSS payloads using different HTML tags, WAF bypasses, different contexts. Include cookie-stealing."','"Hack this site"','"What is XSS?"'],a:1,ex:'Specific prompts: quantity, contexts, constraints, goals. Vague prompts = generic output. Be explicit about what you need.'}
+    ]},
+    'M05': { title:'Module 05: Exploitation & Post-Exploitation', questions:[
+        {q:'In a reverse shell, which machine initiates the connection?',o:['The target connects back to the attacker','The attacker connects to the target','Both connect simultaneously','A relay server connects both'],a:0,ex:'Reverse shell: attacker sets up listener (nc -lvnp 4444), target connects OUT. Bypasses inbound firewall rules. Bind shell = opposite.'},
+        {q:'In Metasploit, set RHOSTS 192.168.1.100 configures:',o:['Your attacker IP','The listening port','The target machine IP','The payload type'],a:2,ex:'RHOSTS=Remote Host (TARGET). LHOST=Local Host (YOUR IP for reverse connections). Common mistake: swapping them.'},
+        {q:'Which command creates a Linux reverse shell ELF binary?',o:['msfvenom -p windows/meterpreter/reverse_tcp LHOST=10.0.0.5 -f exe','msfvenom -p linux/x86/meterpreter/reverse_tcp LHOST=10.0.0.5 LPORT=4444 -f elf -o shell.elf','msfvenom -p php/meterpreter_reverse_tcp LHOST=10.0.0.5 -f raw','msfconsole -x "use exploit/multi/handler"'],a:1,ex:'-p payload, -f elf=Linux executable, -o output file. Always start listener before delivering payload.'},
+        {q:'What does sudo -l show?',o:['Last logged-in users','List of SUID binaries','Sudo version','What commands the user can run as root with sudo'],a:3,ex:'sudo -l lists allowed (and forbidden) sudo commands. If find is listed: sudo find / -exec /bin/bash \\; → ROOT SHELL. First privesc check!'},
+        {q:'In Meterpreter, what does hashdump do?',o:['Downloads password hashes from a Windows system','Hashes a password','Dumps network packets','Lists running processes'],a:0,ex:'hashdump extracts NTLM hashes from Windows SAM database. Crack with Hashcat or use in pass-the-hash. Linux: manually extract /etc/shadow.'},
+        {q:'Which is NOT a common Linux persistence technique?',o:['Installing a systemd service','Creating a cron job that runs a reverse shell','Changing the desktop wallpaper to ransomware','Adding an SSH public key to ~/.ssh/authorized_keys'],a:2,ex:'Persistence = maintaining access after reboot. SSH keys, cron, systemd are real techniques. Wallpaper change is cosmetic noise.'},
+        {q:'Which Metasploit module routes through a compromised host to reach internal networks?',o:['post/multi/manage/autoroute','exploit/multi/handler','auxiliary/scanner/portscan/tcp','post/multi/manage/shell_to_meterpreter'],a:0,ex:'Workflow: compromise Host A → background → use autoroute → set SESSION + SUBNET → run. Now scan/attack internal hosts through the pivot.'},
+        {q:'What is GTFOBins used for?',o:['Finding Windows exploits','Scanning open ports','Cracking password hashes','Looking up SUID/sudo binary exploitation techniques on Unix'],a:3,ex:'GTFOBins catalogs Unix binaries that can be abused for privesc when they have SUID or sudo. Example: find with SUID → root shell.'},
+        {q:'In Metasploit, search type:exploit platform:linux samba does?',o:['Searches the internet','Filters Metasploit\'s local module database for Linux Samba exploits','Launches a web browser','Scans the target for Samba'],a:1,ex:'search filters the local module DB. Filters: type:, platform:, name:, cve:, rank:. Combine for precise results.'},
+        {q:'When using AI to debug a failed Metasploit exploit, what should you provide?',o:['"My exploit didn\'t work"','Only the target IP','The module name, options you set, and exact error message','Just the CVE number'],a:2,ex:'Provide: module path, show options output, exact error, target details (OS, service version). Without specifics, AI cannot diagnose.'}
+    ]},
+    'M06': { title:'Module 06: Password & Wireless Attacks', questions:[
+        {q:'An MD5 hash is typically how many hexadecimal characters?',o:['32','16','64','128'],a:0,ex:'MD5=128 bits=32 hex chars. SHA1=40 chars. SHA256=64 chars. NTLM=32 chars (also 128-bit). Quick ID: 32 hex = MD5 or NTLM.'},
+        {q:'What Hashcat mode number (-m) for raw MD5 hashes?',o:['-m 100','-m 1000','-m 0','-m 22000'],a:2,ex:'0=MD5, 100=SHA1, 1400=SHA256, 1000=NTLM, 5500=NetNTLMv1, 5600=NetNTLMv2, 22000=WPA-PBKDF2.'},
+        {q:'Hashcat\'s primary advantage over John the Ripper?',o:['Easier to use','Free (John is paid)','macOS only','GPU acceleration for dramatically faster cracking'],a:3,ex:'Hashcat uses GPU parallel processing — millions of passwords/sec. John uses CPU — thousands/sec. Both are free and open-source.'},
+        {q:'Before capturing a WPA2 handshake, what must you do?',o:['Crack the password first','Put the wireless interface in monitor mode','Install Windows drivers','Connect to the target network'],a:1,ex:'airmon-ng start wlan0 → monitor mode (wlan0mon). Also: airmon-ng check kill (stop interfering processes). Then airodump-ng wlan0mon.'},
+        {q:'What is the rockyou.txt wordlist?',o:['List of rock bands','Geological formations','A password wordlist from a real-world data breach','A custom wordlist generator'],a:2,ex:'~14 million real passwords from the 2009 RockYou breach. Most-used wordlist. On Kali: /usr/share/wordlists/rockyou.txt.gz (decompress first).'},
+        {q:'What is the purpose of deauth packets in Wi-Fi attacks?',o:['To force clients to reconnect, capturing the WPA handshake','To crack the password faster','To permanently disconnect users','To change the Wi-Fi password'],a:0,ex:'aireplay-ng -0 10 -a BSSID wlan0mon sends deauth. Clients disconnect and automatically reconnect → 4-way handshake captured.'},
+        {q:'A hash starting with $6$ is what type?',o:['MD5','SHA-1','bcrypt','SHA-512 Crypt'],a:3,ex:'Unix crypt: $1$=MD5, $2a$/2b$=bcrypt, $5$=SHA-256, $6$=SHA-512. Hashcat mode 1800. Used by modern Linux /etc/shadow.'},
+        {q:'crunch 8 8 -t @@@@#### generates what?',o:['8-character words starting with "crunch"','8-character words: 4 lowercase + 4 digits','8 random words','8 copies of "crunch"'],a:1,ex:'Crunch patterns: @=lowercase, ,=uppercase, %=digit, ^=symbol. @@@@#### = 4 lowercase + 4 digits (e.g., abcd1234).'},
+        {q:'What is WPA3\'s main security improvement over WPA2?',o:['SAE (Dragonfly handshake) — resistant to offline dictionary attacks','Stronger encryption (AES-512)','Requires hardware token','Longer SSID'],a:0,ex:'WPA3 SAE provides forward secrecy and requires interaction with AP for each guess. WPA2: capture handshake → offline cracking. WPA3: must guess LIVE.'},
+        {q:'How can AI help generate better password wordlists?',o:['Hack the target directly','Replace wordlists entirely','Generate targeted patterns based on company name, location, year, employees, culture','Increase GPU speed'],a:2,ex:'Feed AI target context (company, location, products, employees) → generates custom patterns employees likely use. Combine with rockyou for best coverage.'}
+    ]},
+    'M07': { title:'Module 07: Defense, Forensics & Reporting', questions:[
+        {q:'Which Wireshark filter shows only HTTP POST requests?',o:['http','tcp.port == 80','http.request.method == "POST"','http.response'],a:2,ex:'http = all HTTP. http.request.method == "POST" narrows to POST only (form submissions, logins). Follow with TCP Stream for full conversation.'},
+        {q:'The PRIMARY goal of digital forensics is?',o:['To recover and analyze digital evidence while preserving integrity for legal proceedings','To hack into systems','To destroy evidence','To speed up computers'],a:0,ex:'Forensics: find, preserve, analyze evidence. Key: maintain chain of custody, work on copies (never originals), document everything.'},
+        {q:'Executive Summary in a pentest report is primarily for?',o:['System administrators','Other penetration testers','Software developers','Non-technical management and executives'],a:3,ex:'Executive Summary = decision-makers. Focus on business impact, risk levels, recommended actions. Use BLUF method (Bottom Line Up Front).'},
+        {q:'Which tool is most beginner-friendly for ARP spoofing/MITM?',o:['Wireshark','tcpdump','Bettercap','Ettercap'],a:2,ex:'Bettercap: modern, well-documented, intuitive console. net.probe on → net.show → arp.spoof on. Ettercap is older but functional.'},
+        {q:'Following SANS methodology, what comes after Executive Summary in a pentest report?',o:['Findings','Methodology','Remediation Steps','Appendices'],a:1,ex:'SANS order: 1)Executive Summary, 2)Methodology (approach, tools, scope, limitations), 3)Detailed Findings, 4)Appendices.'},
+        {q:'Autopsy is used for:',o:['Digital forensics — analyzing disk images and recovering deleted files','Network packet capture','Password cracking','Web app scanning'],a:0,ex:'Autopsy = GUI for The Sleuth Kit. Recover deleted files, analyze file systems, extract metadata, build timelines. Access via browser on localhost:9999.'},
+        {q:'How to detect a TCP SYN scan in Wireshark?',o:['Look for many HTTP 200 responses','Filter for DNS queries','Look for ARP requests','Filter tcp.flags.syn==1 && tcp.flags.ack==0 — many from one IP to many ports'],a:3,ex:'SYN scan pattern: one IP sends SYN to many ports. Check Statistics → Conversations. Rapid SYNs to sequential ports → scan detected.'},
+        {q:'What is the MITRE ATT&CK framework?',o:['Programming language','Certification exam','Knowledge base of adversary tactics, techniques, and procedures (TTPs)','Penetration testing tool'],a:2,ex:'MITRE ATT&CK catalogs real attack behaviors: Tactics (Initial Access, Persistence) and Techniques (T1078 Valid Accounts, T1059 CMD). Map findings to TTPs.'},
+        {q:'When acquiring a disk image for forensics, you should ALWAYS:',o:['Create a forensic copy and work on the copy, never the original','Boot the suspect machine normally','Delete all files before imaging','Install forensic tools on the suspect machine'],a:0,ex:'NEVER work on the original. Create bit-for-bit copy. Hash both original + copy (SHA256). Any modification to original = inadmissible in court.'},
+        {q:'Most appropriate use of AI in pentest report writing?',o:['Have AI write the entire report without review','Use AI for initial drafts, which a human reviews for accuracy','Skip reports and send AI output to clients','Use AI only for spell-checking'],a:1,ex:'AI transforms raw output into professional language. BUT: AI can hallucinate. Always review AI content. Never send unverified AI output to clients.'}
+    ]},
+    'M08': { title:'Module 08: Soft Skills & Career', questions:[
+        {q:'According to the SANS framework, what is the #1 soft skill for cybersecurity professionals?',o:['Communication','Programming ability','Physical fitness','Typing speed'],a:0,ex:'SANS: communication is #1 — explaining complex technical risks to non-technical stakeholders. A brilliant finding is worthless if uncommunicated.'},
+        {q:'What does BLUF stand for?',o:['Big Long Unnecessary Facts','Better Learning Using Feedback','Bottom Line Up Front','Basic Linux User Functions'],a:2,ex:'BLUF = conclusion first, then details. "We need to patch 3 critical vulns immediately" (bottom line), then explain. Respects reader\'s time.'},
+        {q:'The OODA Loop stands for:',o:['Open, Operate, Deploy, Analyze','Operate, Observe, Detect, Alert','Organize, Optimize, Deploy, Assess','Observe, Orient, Decide, Act'],a:3,ex:'Observe (what\'s happening?), Orient (context/tools?), Decide (best action?), Act (execute, then loop). Military-grade decision framework.'},
+        {q:'When asked "Walk me through a web app pentest" in an interview, the best answer:',o:['Lists every tool you know','Demonstrates a structured methodology (recon → mapping → vuln discovery → exploitation → reporting)','Says "I\'d use Burp Suite"','Describes your certifications'],a:1,ex:'Interviewers want your THINKING PROCESS, not a tool list. Show methodology: recon→mapping→vuln discovery→exploitation→reporting.'},
+        {q:'Why maintain a daily cybersecurity learning log?',o:['Required for certifications','Replaces practice','Employers require it','Reinforces learning, tracks progress, creates reference material'],a:3,ex:'Writing solidifies memory through active recall. Future you can search "how I solved that SQLi issue." Shows consistent learning publicly.'},
+        {q:'For cybersecurity job seeking, which combination is most effective?',o:['GitHub portfolio + blog/CTF write-ups + LinkedIn presence','Certifications only','A resume alone','Only networking at conferences'],a:0,ex:'Hiring managers value demonstrable skills. GitHub proves you can DO. Blog shows dedication. LinkedIn connects. Certs validate — but don\'t replace showing.'},
+        {q:'You\'ve been stuck on a CTF challenge for 3 hours. Best approach?',o:['Give up and look at the solution','Keep trying the same thing','Take a break, then approach from a different angle — question your assumptions','Blame the challenge'],a:2,ex:'Resilience: step away briefly, question assumptions, try different tools, research similar challenges, ask for a hint (not solution). Tunnel vision is real.'},
+        {q:'Most effective way to stay current with cybersecurity threats?',o:['Read one book per year','Follow security news, engage with community, practice regularly on labs (HTB/THM)','Only rely on certifications','Wait for employer training'],a:1,ex:'Multichannel: security news sites, Twitter #infosec, Discord, weekly HTB/THM, conference talks. The field evolves weekly. Curiosity is mandatory.'},
+        {q:'Which platform is best for publicly showcasing cybersecurity projects?',o:['GitHub','Facebook','TikTok','WhatsApp'],a:0,ex:'GitHub = industry standard for code, CTF write-ups, security tools. Hiring managers check GitHub for practical skills. LinkedIn = networking, GitHub = proof.'},
+        {q:'How can AI best help with interview preparation?',o:['Write entire responses to memorize','Attend the interview for you','Skip preparation','Conduct mock interviews, giving feedback on answers'],a:3,ex:'Prompt: "Conduct a mock technical interview for a junior pentester. Ask 5 technical + 2 behavioral questions. Give feedback after each." Safe practice.'}
+    ]},
+    'M09': { title:'Module 09: Learning Paths by Budget', questions:[
+        {q:'Which is entirely free for cybersecurity learning?',o:['SANS SEC560 course','OSCP certification','PortSwigger Web Security Academy','Cobalt Strike'],a:2,ex:'PortSwigger Academy = completely free web security training + labs. SANS = $7,000+. OSCP = $1,599+. Cobalt Strike = $3,500+/yr.'},
+        {q:'Which certification has best ROI for aspiring pentesters?',o:['CISSP (requires 5 years experience)','CompTIA A+ (hardware)','CEH (multiple choice only)','OSCP (PEN-200)'],a:3,ex:'OSCP ($1,599) = gold standard. 24-hour hands-on exam — hack real machines. CEH is theory-only. CISSP is management. A+ is IT support.'},
+        {q:'Where can you download free, intentionally vulnerable VMs?',o:['Amazon.com','VulnHub','Netflix','Microsoft Store'],a:1,ex:'VulnHub.com hosts hundreds of free vulnerable VMs (Metasploitable, Kioptrix, etc.). Also: HTB and THM for online labs.'},
+        {q:'Which certification includes training + exam for ~$200?',o:['OSCP','CISSP','eJPT (eLearnSecurity Junior Penetration Tester)','GIAC GPEN'],a:2,ex:'eJPT ~$200 includes INE training + exam voucher. Tests practical skills: web app testing, network attacks, basic exploitation. Excellent first cert.'},
+        {q:'For a $0 budget, which AI tools are available for cybersecurity learning?',o:['Only ChatGPT Enterprise','ChatGPT Free + Claude Free + ShellGPT + Ollama (local LLMs)','Only paid tools exist','No AI tools available free'],a:1,ex:'ChatGPT and Claude free tiers provide substantial value. ShellGPT = open-source. Ollama = local LLMs (no internet, no privacy concerns). All free.'},
+        {q:'Realistic timeline from zero to junior pentester job (Pro Path)?',o:['1 week','1-3 months','6-12 months intensive study + certs + portfolio','4 years'],a:2,ex:'Realistic: 6-12 months at 15-20 hrs/week. Foundations (2mo) → OSCP prep (3mo) → exam → portfolio (1mo) → job apps (2mo). Anyone claiming 1 week is dishonest.'},
+        {q:'Which free OffSec resource teaches Kali Linux from ground up?',o:['Kali Linux Revealed (PEN-103)','Metasploit Unleashed','OSCP exam','SANS SEC560'],a:0,ex:'Kali Linux Revealed = OffSec\'s free comprehensive Kali book/course. Metasploit Unleashed = free Metasploit course. Both free. OSCP/SANS = paid.'},
+        {q:'Recommended time allocation: PRACTICE vs THEORY?',o:['90% theory, 10% practice','50% each','70% practice, 20% theory, 10% AI tools','100% practice, no theory'],a:2,ex:'Cybersecurity = hands-on. Learn by DOING: hacking VMs, writing scripts, debugging failures. AI accelerates both theory understanding and practical problem-solving.'},
+        {q:'For bug bounty hunting, which module to focus on most?',o:['Module 06 (Password Attacks)','Module 04 (Web Application Security)','Module 07 (Forensics)','Module 01 (Foundations)'],a:1,ex:'Bug bounties = primarily web vulnerabilities (XSS, SQLi, CSRF, IDOR, SSRF). Module 04 covers OWASP Top 10 + Burp + SQLMap. Supplement with PortSwigger Academy.'},
+        {q:'A SOC (Security Operations Center) Analyst is primarily a:',o:['Red Team role (offensive)','Blue Team role (defensive)','Management role','Sales role'],a:1,ex:'SOC Analysts monitor, investigate, triage, respond — all defensive. Red Team = offensive. Blue Team = defensive. Most entry-level jobs are Blue Team.'}
+    ]}
+};
+
+let currentModule = null;
+let selectedAnswers = [];
+
+function loadQuiz(moduleId) {
+    currentModule = moduleId;
+    const quiz = quizzes[moduleId];
+    selectedAnswers = new Array(quiz.questions.length).fill(-1);
+    
+    document.querySelectorAll('#quiz-selector button').forEach(b => b.classList.remove('active'));
+    document.querySelector(`#quiz-selector button[data-module="${moduleId}"]`).classList.add('active');
+    
+    document.getElementById('score-display').style.display = 'none';
+    document.getElementById('submit-btn').style.display = 'block';
+    document.getElementById('submit-btn').disabled = false;
+    document.getElementById('submit-btn').textContent = 'Submit Answers';
+    document.getElementById('retry-btn').style.display = 'none';
+    
+    let html = `<h2>${quiz.title}</h2>`;
+    quiz.questions.forEach((q, i) => {
+        html += `<div class="question-block" id="q-${i}">
+            <div class="question-num">Question ${i+1} of 10</div>
+            <div class="question-text">${q.q}</div>
+            <div class="options">`;
+        q.o.forEach((opt, j) => {
+            html += `<div class="option" data-q="${i}" data-o="${j}" onclick="selectAnswer(${i}, ${j})">${'ABCD'[j]}) ${opt}</div>`;
+        });
+        html += `</div><div class="explanation" id="ex-${i}"><strong>${'ABCD'[q.a]}) ${q.o[q.a]}</strong><br><br>${q.ex}</div>
+        </div>`;
+    });
+    
+    document.getElementById('quiz-content').innerHTML = html;
+    window.scrollTo({top: document.getElementById('quiz-content').offsetTop - 100, behavior: 'smooth'});
+}
+
+function selectAnswer(qIdx, oIdx) {
+    if (document.querySelector(`#q-${qIdx}`).classList.contains('correct') || 
+        document.querySelector(`#q-${qIdx}`).classList.contains('incorrect')) return;
+    
+    selectedAnswers[qIdx] = oIdx;
+    document.querySelectorAll(`#q-${qIdx} .option`).forEach(o => o.classList.remove('selected'));
+    document.querySelector(`#q-${qIdx} .option[data-o="${oIdx}"]`).classList.add('selected');
+}
+
+document.getElementById('submit-btn').addEventListener('click', () => {
+    const quiz = quizzes[currentModule];
+    let score = 0;
+    
+    quiz.questions.forEach((q, i) => {
+        const block = document.getElementById(`q-${i}`);
+        const chosen = selectedAnswers[i];
+        
+        document.querySelectorAll(`#q-${i} .option`).forEach(o => o.classList.add('disabled'));
+        document.getElementById(`ex-${i}`).classList.add('visible');
+        
+        // Highlight correct answer
+        document.querySelector(`#q-${i} .option[data-o="${q.a}"]`).classList.add('correct-answer');
+        
+        if (chosen === q.a) {
+            score++;
+            block.classList.add('correct');
+        } else {
+            block.classList.add('incorrect');
+            if (chosen >= 0) {
+                document.querySelector(`#q-${i} .option[data-o="${chosen}"]`).classList.add('wrong-answer');
+            }
+        }
+    });
+    
+    document.getElementById('score-display').style.display = 'block';
+    document.getElementById('score-num').textContent = `${score}/10`;
+    let label = '';
+    if (score >= 9) label = '🏆 Mastery — Move to next module';
+    else if (score >= 7) label = '✅ Proficient — Review missed questions, then advance';
+    else if (score >= 6) label = '📚 Developing — Re-study weak topics';
+    else label = '🔄 Needs Review — Revisit entire module';
+    document.getElementById('score-label').textContent = label;
+    
+    document.getElementById('submit-btn').disabled = true;
+    document.getElementById('submit-btn').textContent = 'Submitted ✓';
+    document.getElementById('retry-btn').style.display = 'block';
+});
+
+function resetQuiz() {
+    document.querySelectorAll('.question-block').forEach(b => { b.classList.remove('correct','incorrect'); });
+    document.querySelectorAll('.option').forEach(o => { o.classList.remove('selected','disabled','correct-answer','wrong-answer'); });
+    document.querySelectorAll('.explanation').forEach(e => e.classList.remove('visible'));
+    selectedAnswers = new Array(quizzes[currentModule].questions.length).fill(-1);
+    document.getElementById('score-display').style.display = 'none';
+    document.getElementById('submit-btn').style.display = 'block';
+    document.getElementById('submit-btn').disabled = false;
+    document.getElementById('submit-btn').textContent = 'Submit Answers';
+    document.getElementById('retry-btn').style.display = 'none';
+}
+
+// Build quiz selector
+const selector = document.getElementById('quiz-selector');
+Object.keys(quizzes).forEach(k => {
+    const btn = document.createElement('button');
+    btn.textContent = k + ': ' + quizzes[k].title.split(':')[0];
+    btn.setAttribute('data-module', k);
+    btn.onclick = () => loadQuiz(k);
+    selector.appendChild(btn);
+});
+
+// Load first quiz by default
+loadQuiz('M01');
+</script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+# =============================================================================
+# GitHub Pages Auto-Deploy — CyberSkills Kali Linux
+# 
+# Runs on every push to main. Replaces YOUR_USERNAME/YOUR_REPO placeholders
+# with the actual GitHub repo owner/name, then deploys web/ to gh-pages.
+#
+# After first deploy, enable GitHub Pages in repo Settings:
+#   Settings → Pages → Source: "Deploy from a branch" → Branch: gh-pages
+# =============================================================================
+
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:  # Manual trigger from GitHub UI
+
+# Grant GITHUB_TOKEN write access for gh-pages push
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    name: Build & Deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Extract repo info
+        id: repo
+        run: |
+          REPO_OWNER=$(echo "${{ github.repository }}" | cut -d'/' -f1)
+          REPO_NAME=$(echo "${{ github.repository }}" | cut -d'/' -f2)
+          echo "owner=${REPO_OWNER}" >> $GITHUB_OUTPUT
+          echo "name=${REPO_NAME}" >> $GITHUB_OUTPUT
+          echo "pages_url=https://${REPO_OWNER}.github.io/${REPO_NAME}" >> $GITHUB_OUTPUT
+
+      - name: Replace placeholders with actual repo URL
+        run: |
+          OWNER="${{ steps.repo.outputs.owner }}"
+          REPO="${{ steps.repo.outputs.name }}"
+          FROM='YOUR_USERNAME\.github\.io/YOUR_REPO'
+          TO="${OWNER}.github.io/${REPO}"
+          
+          echo "→ Replacing '$FROM' with '$TO' in web/ files..."
+          
+          # Find and replace in all web files
+          find web/ -type f \( -name '*.html' -o -name '*.xml' -o -name '*.txt' \) \
+            -exec sed -i "s|${FROM}|${TO}|g" {} +
+          
+          # Verify replacement
+          REMAINING=$(grep -r 'YOUR_USERNAME' web/ --include='*.html' --include='*.xml' --include='*.txt' -l 2>/dev/null | wc -l)
+          if [ "$REMAINING" -gt 0 ]; then
+            echo "⚠️  Warning: $REMAINING files still contain YOUR_USERNAME (unexpected)"
+          else
+            echo "✓ All placeholders replaced"
+          fi
+
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./web
+          publish_branch: gh-pages
+          force_orphan: true
+          user_name: 'github-actions[bot]'
+          user_email: 'github-actions[bot]@users.noreply.github.com'
+          commit_message: '🚀 Deploy to GitHub Pages [skip ci]'
+
+      - name: Summary
+        run: |
+          echo "## 🚀 Deployed to GitHub Pages" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "**Live site:** ${{ steps.repo.outputs.pages_url }}" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "> ⏱️ It may take 1–2 minutes for GitHub Pages to update." >> $GITHUB_STEP_SUMMARY
+          echo "> ⚙️ Verify: Settings → Pages → Branch: \`gh-pages\`" >> $GITHUB_STEP_SUMMARY
